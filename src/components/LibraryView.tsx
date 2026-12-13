@@ -1,0 +1,253 @@
+import React, { useState } from 'react';
+import { BookOpen, ArrowRight, Layers, CheckCircle2, Clock } from 'lucide-react';
+import { CURRICULUM_CLASSES } from '../data/curriculum';
+
+interface LibraryViewProps {
+  activeChapterId: string;
+  onOpenChapter: (chapterId: string) => void;
+}
+
+export const LibraryView: React.FC<LibraryViewProps> = ({
+  activeChapterId,
+  onOpenChapter,
+}) => {
+  const [selectedClassId, setSelectedClassId] = useState<string>('class-9');
+
+  const selectedClass =
+    CURRICULUM_CLASSES.find((c) => c.id === selectedClassId) ?? CURRICULUM_CLASSES[3];
+
+  const [selectedBookId, setSelectedBookId] = useState<string>(
+    selectedClass.books[0]?.id ?? 'sharada-9'
+  );
+
+  const handleSelectClass = (classId: string) => {
+    setSelectedClassId(classId);
+    const cls = CURRICULUM_CLASSES.find((c) => c.id === classId);
+    if (cls && cls.books[0]) {
+      setSelectedBookId(cls.books[0].id);
+    }
+  };
+
+  const selectedBook =
+    selectedClass.books.find((b) => b.id === selectedBookId) ?? selectedClass.books[0];
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <div className="space-y-2 max-w-3xl">
+        <div className="flex items-center gap-2 text-xs text-slate-500">
+          <span>Curriculum Archive</span>
+          <span aria-hidden="true">·</span>
+          <span>Classes 6 to 12</span>
+          <span aria-hidden="true">·</span>
+          <span>Modular Sanskrit Textbooks</span>
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">
+          Class & Textbook Library
+        </h1>
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Organized by class, textbook, and chapter so teachers can guide students across all NCERT Sanskrit books from a single structured workspace. Class 9 Sharada Chapter 10 is currently active as the complete demonstration lesson.
+        </p>
+      </div>
+
+      {/* Class Level Selector */}
+      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
+        <div className="text-xs font-semibold text-slate-500 mb-3">
+          Select Class Level
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {CURRICULUM_CLASSES.map((cls) => {
+            const isSelected = cls.id === selectedClass.id;
+            const hasReadyBook = cls.books.some((b) => b.status === 'ready');
+            return (
+              <button
+                key={cls.id}
+                type="button"
+                onClick={() => handleSelectClass(cls.id)}
+                className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                  isSelected
+                    ? 'bg-indigo-900 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                <span className="font-mono-tabular">{cls.labelEnglish}</span>
+                <span aria-hidden="true">·</span>
+                <span className="font-devanagari">{cls.labelSanskrit}</span>
+                {hasReadyBook && !isSelected && (
+                  <span className="text-xs text-indigo-700 font-semibold">(Active)</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Books Grid for Selected Class */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-4 space-y-4">
+          <h2 className="text-sm font-semibold text-slate-700">
+            Textbooks in {selectedClass.labelEnglish}
+          </h2>
+          <div className="space-y-3">
+            {selectedClass.books.map((book) => {
+              const isSelected = selectedBook?.id === book.id;
+              return (
+                <button
+                  key={book.id}
+                  type="button"
+                  onClick={() => setSelectedBookId(book.id)}
+                  className={`w-full text-left p-5 rounded-xl border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                    isSelected
+                      ? 'bg-white border-indigo-800 shadow-sm'
+                      : 'bg-white border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1.5">
+                    <span>{book.board}</span>
+                    <span>
+                      {book.status === 'ready' ? 'Demo Ready' : 'Scheduled'}
+                    </span>
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-lg font-bold text-slate-900 font-devanagari">
+                      {book.titleSanskrit}
+                    </span>
+                    <span className="text-sm font-medium text-slate-600">
+                      ({book.titleEnglish})
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                    {book.description}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Chapters List for Selected Book */}
+        <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
+          {selectedBook ? (
+            <>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
+                <div>
+                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                    <span>{selectedClass.labelEnglish}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{selectedBook.board}</span>
+                  </div>
+                  <h2 className="text-xl font-bold text-slate-900 mt-1">
+                    <span className="font-devanagari">{selectedBook.titleSanskrit}</span>{' '}
+                    <span className="text-slate-500 font-medium">
+                      — {selectedBook.titleEnglish}
+                    </span>
+                  </h2>
+                </div>
+                <div className="text-xs text-slate-500 font-mono-tabular shrink-0">
+                  {selectedBook.chapters.length > 0
+                    ? `${selectedBook.chapters.length} Chapters Indexed`
+                    : 'Awaiting Chapter Upload'}
+                </div>
+              </div>
+
+              {selectedBook.chapters.length > 0 ? (
+                <div className="divide-y divide-slate-100">
+                  {selectedBook.chapters.map((ch) => {
+                    const isReady = ch.status === 'ready';
+                    const isCurrent = ch.id === activeChapterId;
+                    return (
+                      <div
+                        key={ch.id}
+                        className="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                      >
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-slate-500">
+                            <span className="font-mono-tabular font-semibold text-slate-700">
+                              Ch. {ch.chapterNumber}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-devanagari">{ch.sanskritNumber}</span>
+                            {ch.pageRange && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span>{ch.pageRange}</span>
+                              </>
+                            )}
+                          </div>
+                          <div className="flex items-baseline gap-2.5">
+                            <h3 className="text-base font-bold text-slate-900 font-devanagari">
+                              {ch.titleSanskrit}
+                            </h3>
+                            <span className="text-sm text-slate-600">{ch.titleEnglish}</span>
+                          </div>
+                        </div>
+
+                        <div className="shrink-0 flex items-center gap-3">
+                          {isReady ? (
+                            <button
+                              type="button"
+                              onClick={() => onOpenChapter(ch.id)}
+                              className="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-900 text-white hover:bg-indigo-800 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                            >
+                              <CheckCircle2 className="w-4 h-4" />
+                              <span>
+                                {isCurrent ? 'Continue Lesson' : 'Open Chapter Study'}
+                              </span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 whitespace-nowrap">
+                              <Clock className="w-3.5 h-3.5" />
+                              <span>Ready for PDF import</span>
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="py-12 text-center space-y-3">
+                  <div className="mx-auto w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500">
+                    <BookOpen className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1 max-w-md mx-auto">
+                    <h3 className="text-sm font-semibold text-slate-900">
+                      Textbook Slot Prepared
+                    </h3>
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      Share the chapter PDFs for {selectedClass.labelEnglish} ({selectedBook.titleEnglish}) to populate word-by-word Vibhakti-Karaka, Sandhi, Samasa, and trilingual sentence notes here.
+                    </p>
+                  </div>
+                </div>
+              )}
+            </>
+          ) : null}
+        </div>
+      </div>
+
+      {/* Teacher Scalability Architecture Note */}
+      <div className="bg-slate-100 border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="p-2 rounded-lg bg-white border border-slate-200 text-indigo-800 shrink-0">
+            <Layers className="w-5 h-5" />
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-sm font-semibold text-slate-900">
+              Built for All Classes & Textbooks
+            </h3>
+            <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
+              Every class, book, and chapter follows a unified Sanskrit curriculum schema: full text segmentation, karaka-vibhakti grammar tags, sandhi/samasa analysis, trilingual translations (English, Kannada, Bengali), glossary, and answer keys.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => onOpenChapter('class-9-sharada-ch10')}
+          className="px-4 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          Open Class 9 Demo
+        </button>
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Noto Serif Devanagari", "Noto Sans Kannada", "Noto Sans Bengali", system-ui, sans-serif;
+    --font-devanagari: "Noto Serif Devanagari", "Plus Jakarta Sans", serif;
+    --font-kannada: "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
+    --font-bengali: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+.font-kannada {
+  font-family: var(--font-kannada);
+}
+
+.font-bengali {
+  font-family: var(--font-bengali);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

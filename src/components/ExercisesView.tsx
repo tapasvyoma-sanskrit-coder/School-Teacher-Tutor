@@ -1,0 +1,129 @@
+import React, { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
+import type { ChapterContent } from '../types/curriculum';
+
+interface ExercisesViewProps {
+  chapter: ChapterContent;
+}
+
+export const ExercisesView: React.FC<ExercisesViewProps> = ({ chapter }) => {
+  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+  const [revealAll, setRevealAll] = useState(false);
+
+  const toggleItem = (key: string) => {
+    setRevealedIds((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const handleToggleAll = () => {
+    const next = !revealAll;
+    setRevealAll(next);
+    const updated: Record<string, boolean> = {};
+    chapter.exercises.forEach((group) => {
+      group.items.forEach((_, idx) => {
+        updated[`${group.id}-${idx}`] = next;
+      });
+    });
+    setRevealedIds(updated);
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div className="space-y-2 max-w-3xl">
+          <div className="flex items-center gap-2 text-xs text-slate-500">
+            <span>Class 9</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-devanagari">शारदा</span>
+            <span aria-hidden="true">·</span>
+            <span>Pages 139–141</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            अभ्यासाद् जायते सिद्धिः — Exercises & Teacher Answer Key
+          </h1>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Practice one-word questions, full-sentence comprehension, Samasa formation, active-voice conversion, and Sandhi exercises from Chapter 10. Teachers can reveal answers individually or all at once.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleToggleAll}
+          className="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-900 text-white hover:bg-indigo-800 transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+        >
+          {revealAll ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+          <span>{revealAll ? 'Hide All Answers' : 'Reveal All Answers'}</span>
+        </button>
+      </div>
+
+      <div className="space-y-6">
+        {chapter.exercises.map((group) => (
+          <section
+            key={group.id}
+            className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+          >
+            <div className="pb-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+              <h2 className="text-lg font-bold text-slate-900 font-devanagari">
+                {group.number}. {group.titleSanskrit}
+              </h2>
+              <span className="text-xs font-medium text-slate-500">
+                {group.titleEnglish}
+              </span>
+            </div>
+
+            <div className="divide-y divide-slate-100">
+              {group.items.map((item, idx) => {
+                const key = `${group.id}-${idx}`;
+                const isShown = Boolean(revealedIds[key]);
+                return (
+                  <div
+                    key={key}
+                    className="py-4 flex flex-col md:flex-row md:items-start md:justify-between gap-4"
+                  >
+                    <div className="space-y-2 flex-1">
+                      <div className="flex items-baseline gap-3">
+                        <span className="text-xs font-mono-tabular text-slate-400 shrink-0">
+                          {String(idx + 1).padStart(2, '0')}.
+                        </span>
+                        <p className="text-base font-medium text-slate-900 font-devanagari leading-relaxed">
+                          {item.prompt}
+                        </p>
+                      </div>
+
+                      {isShown && (
+                        <div className="ml-7 p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                          <div className="text-xs font-semibold text-indigo-800">
+                            उत्तरम् (Answer)
+                          </div>
+                          <div className="text-base font-semibold text-slate-900 font-devanagari">
+                            {item.answer}
+                          </div>
+                          {item.note && (
+                            <div className="text-xs text-slate-600 font-devanagari">
+                              नियमः / समासः — {item.note}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleItem(key)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                        isShown
+                          ? 'bg-slate-100 border-slate-300 text-slate-700'
+                          : 'bg-white border-slate-200 text-indigo-900 hover:bg-indigo-50'
+                      }`}
+                    >
+                      {isShown ? 'Hide Answer' : 'Show Answer'}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+};
