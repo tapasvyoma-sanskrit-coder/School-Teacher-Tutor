@@ -1,5 +1,8 @@
 {
   "name": "School Teacher Tutor",
   "description": "Sanskrit curriculum study and teaching portal organized by class, textbook, and chapter with word-by-word vibhakti-karaka grammar, sandhi, samasa, and English, Kannada, and Bengali translations.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

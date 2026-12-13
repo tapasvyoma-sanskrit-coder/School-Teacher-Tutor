@@ -23,29 +23,31 @@ export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
       {/* Header */}
       <div className="space-y-2 max-w-3xl">
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
           <span>Class 9</span>
           <span aria-hidden="true">·</span>
           <span className="font-devanagari">शारदा</span>
           <span aria-hidden="true">·</span>
-          <span className="font-devanagari">{chapter.sanskritNumber}: {chapter.titleSanskrit}</span>
+          <span className="font-devanagari">
+            {chapter.sanskritNumber}: {chapter.titleSanskrit}
+          </span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
           सर्वं शब्देन भासते — Textbook Glossary & Prakrit Guide
         </h1>
-        <p className="text-sm text-slate-600 leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
           Complete vocabulary list from pages 135–138 with grammatical identification, Sanskrit synonyms, Hindi glosses, and English meanings, followed by the textbook’s introduction to Prakrit languages.
         </p>
       </div>
 
       {/* Glossary Section */}
       <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900 font-devanagari">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 font-devanagari">
               शब्दकोशः ({filteredGlossary.length} / {chapter.glossary.length} शब्दाः)
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -60,12 +62,52 @@ export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search vocabulary..."
               aria-label="Search glossary words"
-              className="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:bg-white"
+              className="w-full min-h-[44px] sm:min-h-0 pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:bg-white"
             />
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Stacked Cards */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {filteredGlossary.map((item, idx) => (
+            <div key={item.word} className="p-4 space-y-2">
+              <div className="flex items-baseline justify-between gap-2">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-xs font-mono-tabular text-slate-400">
+                    {String(idx + 1).padStart(2, '0')}.
+                  </span>
+                  <span className="text-base font-bold text-slate-900 font-devanagari">
+                    {item.word}
+                  </span>
+                </div>
+                <span className="text-xs font-medium text-indigo-800 font-devanagari shrink-0">
+                  {item.grammarTag}
+                </span>
+              </div>
+              <div className="text-sm font-semibold text-slate-800">
+                {item.englishMeaning}
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-1">
+                <div>
+                  <span className="text-slate-400">संस्कृत: </span>
+                  <span className="font-devanagari">{item.sanskritMeaning}</span>
+                </div>
+                <div>
+                  <span className="text-slate-400">हिन्दी: </span>
+                  <span className="font-devanagari">{item.hindiMeaning}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+          {filteredGlossary.length === 0 && (
+            <div className="p-8 text-center text-sm text-slate-500">
+              No glossary entries match “{query}”.
+            </div>
+          )}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
@@ -111,12 +153,12 @@ export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
       </section>
 
       {/* Prakrit Language Section */}
-      <section className="space-y-6">
+      <section className="space-y-5 sm:space-y-6">
         <div className="space-y-2 max-w-3xl">
-          <h2 className="text-xl font-bold text-slate-900 font-devanagari">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-devanagari">
             {chapter.prakritNote.title}
           </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             {chapter.prakritNote.intro}
           </p>
         </div>
@@ -125,12 +167,12 @@ export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
           {chapter.prakritNote.dialects.map((dialect) => (
             <div
               key={dialect.name}
-              className="bg-white border border-slate-200 rounded-xl p-5 space-y-1.5"
+              className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-1.5"
             >
-              <h3 className="text-base font-bold text-slate-900 font-devanagari">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
                 {dialect.name}
               </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {dialect.description}
               </p>
             </div>
@@ -138,12 +180,29 @@ export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="p-5 border-b border-slate-200">
-            <h3 className="text-base font-bold text-slate-900 font-devanagari">
+          <div className="p-4 sm:p-5 border-b border-slate-200">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
               प्राकृत-संस्कृत-तुलना (Prakrit to Sanskrit Equivalents)
             </h3>
           </div>
-          <div className="overflow-x-auto">
+
+          {/* Mobile Stacked Cards */}
+          <div className="md:hidden divide-y divide-slate-100">
+            {chapter.prakritNote.prakritSanskritPairs.map((pair) => (
+              <div key={pair.prakrit} className="p-4 space-y-1.5">
+                <div className="text-base font-bold text-indigo-900 font-devanagari">
+                  {pair.prakrit}
+                </div>
+                <div className="text-sm text-slate-800 font-devanagari">
+                  संस्कृतम्: {pair.sanskrit}
+                </div>
+                <div className="text-xs text-slate-600">{pair.meaning}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">

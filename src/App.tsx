@@ -84,23 +84,23 @@ export function App() {
         {activeTab === 'heritage' && <HeritageView chapter={activeChapter} />}
       </main>
 
-      <footer className="bg-white border-t border-slate-200 mt-12">
+      <footer className="bg-white border-t border-slate-200 mt-12 pb-20 md:pb-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <div>
-            शारदा संस्कृत-विद्या · Class 9 Sharada — Chapter 10 (णमो अरिहन्ताणम्)
+          <div className="text-center sm:text-left font-medium text-slate-700">
+            Supriya Taral - Sanskrit Teacher
           </div>
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => setActiveTab('library')}
-              className="hover:text-slate-900 transition-colors cursor-pointer"
+              className="min-h-[40px] md:min-h-0 px-2 hover:text-slate-900 transition-colors cursor-pointer"
             >
               Browse Classes & Books
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('study')}
-              className="hover:text-slate-900 transition-colors cursor-pointer"
+              className="min-h-[40px] md:min-h-0 px-2 hover:text-slate-900 transition-colors cursor-pointer"
             >
               Lesson Study
             </button>

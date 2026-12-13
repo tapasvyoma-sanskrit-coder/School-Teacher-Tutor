@@ -1,4 +1,5 @@
 import React from 'react';
+import { BookOpen, BookMarked, ClipboardCheck, Compass } from 'lucide-react';
 
 export type ActiveTab = 'study' | 'glossary' | 'exercises' | 'heritage' | 'library';
 
@@ -7,85 +8,102 @@ interface HeaderProps {
   onSelectTab: (tab: ActiveTab) => void;
 }
 
-const NAV_ITEMS: { id: Exclude<ActiveTab, 'library'>; label: string }[] = [
-  { id: 'study', label: 'Lesson Study' },
-  { id: 'glossary', label: 'Glossary & Prakrit' },
-  { id: 'exercises', label: 'Exercises' },
-  { id: 'heritage', label: '24 Tirthankaras' },
+const NAV_ITEMS: {
+  id: Exclude<ActiveTab, 'library'>;
+  label: string;
+  mobileLabel: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { id: 'study', label: 'Lesson Study', mobileLabel: 'Study', icon: BookOpen },
+  { id: 'glossary', label: 'Glossary & Prakrit', mobileLabel: 'Glossary', icon: BookMarked },
+  { id: 'exercises', label: 'Exercises', mobileLabel: 'Exercises', icon: ClipboardCheck },
+  { id: 'heritage', label: '24 Tirthankaras', mobileLabel: 'Heritage', icon: Compass },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
   return (
-    <header className="bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        <button
-          type="button"
-          onClick={() => onSelectTab('study')}
-          className="text-lg font-bold tracking-tight text-slate-900 hover:text-indigo-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded"
-        >
-          शारदा संस्कृत-विद्या
-        </button>
+    <>
+      <header className="bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-4 md:gap-8">
+          <button
+            type="button"
+            onClick={() => onSelectTab('study')}
+            className="text-base sm:text-lg font-bold tracking-tight text-slate-900 hover:text-indigo-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded min-h-[40px] flex items-center"
+          >
+            शारदा संस्कृत-विद्या
+          </button>
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
-        >
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectTab(item.id)}
+                  className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                    isActive
+                      ? 'text-indigo-900 border-indigo-800 font-semibold'
+                      : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-slate-300'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center shrink-0">
+            <button
+              type="button"
+              onClick={() => onSelectTab('library')}
+              className={`px-3.5 sm:px-4 py-2 min-h-[40px] md:min-h-0 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                activeTab === 'library'
+                  ? 'bg-indigo-900 text-white'
+                  : 'bg-slate-900 text-white hover:bg-slate-800'
+              }`}
+            >
+              Class Library
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Bottom Tab Bar (Thumb Zone, <= 64px height) */}
+      <nav
+        aria-label="Mobile bottom navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-4 h-16 items-center">
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
+            const Icon = item.icon;
             return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onSelectTab(item.id)}
-                className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                onClick={() => {
+                  onSelectTab(item.id);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`h-full min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600 ${
                   isActive
-                    ? 'text-indigo-900 border-indigo-800 font-semibold'
-                    : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-slate-300'
+                    ? 'text-indigo-900 font-semibold'
+                    : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
-                {item.label}
+                <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.25]' : 'stroke-[1.75]'}`} />
+                <span className="text-[11px] leading-none tracking-tight whitespace-nowrap">
+                  {item.mobileLabel}
+                </span>
               </button>
             );
           })}
-        </nav>
-
-        <div className="flex items-center shrink-0">
-          <button
-            type="button"
-            onClick={() => onSelectTab('library')}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
-              activeTab === 'library'
-                ? 'bg-indigo-900 text-white'
-                : 'bg-slate-900 text-white hover:bg-slate-800'
-            }`}
-          >
-            Class Library
-          </button>
         </div>
-      </div>
-
-      <nav
-        aria-label="Mobile navigation"
-        className="md:hidden border-t border-slate-100 px-4 py-2 flex items-center gap-4 overflow-x-auto text-xs font-medium text-slate-600"
-      >
-        {NAV_ITEMS.map((item) => {
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSelectTab(item.id)}
-              className={`py-1.5 whitespace-nowrap shrink-0 border-b-2 transition-colors ${
-                isActive
-                  ? 'text-indigo-900 border-indigo-800 font-semibold'
-                  : 'text-slate-600 border-transparent'
-              }`}
-            >
-              {item.label}
-            </button>
-          );
-        })}
       </nav>
-    </header>
+    </>
   );
 };
