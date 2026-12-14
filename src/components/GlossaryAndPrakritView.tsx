@@ -46,11 +46,14 @@ export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
             />
           )}
         </div>
-        <div className="space-y-2 max-w-3xl">
-          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            सर्वं शब्देन भासते — {chapter.glossaryTabLabel ?? 'Textbook Glossary & Prakrit Guide'}
+        <div className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-xs space-y-2">
+          <div className="text-xs font-medium text-amber-300 font-devanagari">
+            सर्वं शब्देन भासते · Vocabulary &amp; Grammar Notes
+          </div>
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-white">
+            {chapter.glossaryTabLabel ?? 'Textbook Glossary & Prakrit Guide'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-indigo-100/90 max-w-3xl leading-relaxed">
             {chapter.glossarySubtitle ??
               'Complete vocabulary list from pages 135–138 with grammatical identification, Sanskrit synonyms, Hindi glosses, and English meanings, followed by the textbook’s introduction to Prakrit languages.'}
           </p>

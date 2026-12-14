@@ -39,7 +39,7 @@ interface FeedbackViewProps {
 
 const CATEGORY_LABELS: Record<FeedbackCategory, string> = {
   correction: 'Text / Typo Correction',
-  translation: 'Translation Suggestion (EN / KN / BN)',
+  translation: 'Translation Suggestion (EN / HI / TE / KN / BN)',
   grammar: 'Sandhi / Samasa / Vibhakti Note',
   feedback: 'General Comment or Request',
 };

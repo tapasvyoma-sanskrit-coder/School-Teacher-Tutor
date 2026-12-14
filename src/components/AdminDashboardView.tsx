@@ -21,7 +21,12 @@ import {
   Users,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import { ADMIN_EMAIL, db, handleFirestoreError, OperationType } from '../lib/firebase';
+import {
+  ADMIN_EMAILS,
+  db,
+  handleFirestoreError,
+  OperationType,
+} from '../lib/firebase';
 import { BLUEPRINT_LIMITS, sanitizeAdminModeration } from '../lib/validation';
 import type {
   FeedbackCategory,
@@ -214,8 +219,8 @@ export const AdminDashboardView: React.FC = () => {
             Admin Access Restricted
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-            This dashboard is restricted to the designated administrator account (
-            <span className="font-semibold">{ADMIN_EMAIL}</span>).
+            This dashboard is restricted to designated administrator accounts (
+            <span className="font-semibold">{ADMIN_EMAILS.join(' or ')}</span>).
             {user ? ` Currently signed in as ${user.email}.` : ''}
           </p>
           {!user && (

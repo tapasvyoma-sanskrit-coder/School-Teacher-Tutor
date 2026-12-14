@@ -356,11 +356,11 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-6">
-      {/* Chapter Context Header */}
+      {/* Chapter Context Header & Hero Card */}
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
-            <span>Class 9</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-600">
+            <span className="font-semibold text-indigo-950">Class 9</span>
             <span aria-hidden="true">·</span>
             <span className="font-devanagari">शारदा (Sharada)</span>
             <span aria-hidden="true">·</span>
@@ -377,27 +377,33 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
           )}
         </div>
 
-        <div className="space-y-1.5">
-          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">
-            <span className="font-devanagari">{chapter.titleSanskrit}</span>{' '}
-            <span className="text-slate-500 font-semibold">
-              — {chapter.titleTranslit}
-            </span>
-          </h1>
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
-              {chapter.subtitle}
-            </p>
+        <div className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-xs space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div className="space-y-2 max-w-3xl">
+              <div className="text-xs font-medium text-amber-300 font-devanagari">
+                {chapter.sanskritNumber} · {allSentences.length} Interactive Sentences
+              </div>
+              <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-white text-balance leading-snug">
+                <span className="font-devanagari">{chapter.titleSanskrit}</span>{' '}
+                <span className="text-indigo-200 font-medium">
+                  — {chapter.titleTranslit}
+                </span>
+              </h1>
+              <p className="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
+                {chapter.subtitle}
+              </p>
+            </div>
+
             {chapter.textbookPdf && (
               <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowPdfPreview((v) => !v)}
                   aria-expanded={showPdfPreview}
-                  className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
+                  className={`min-h-[40px] sm:min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
                     showPdfPreview
-                      ? 'bg-indigo-900 border-indigo-900 text-white'
-                      : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-50'
+                      ? 'bg-amber-400 border-amber-400 text-slate-950'
+                      : 'bg-white/10 border-white/25 text-white hover:bg-white/20'
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
@@ -406,7 +412,7 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
                 <a
                   href={chapter.textbookPdf.url}
                   download={chapter.textbookPdf.fileName}
-                  className="min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5"
+                  className="min-h-[40px] sm:min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-white/25 bg-white text-indigo-950 hover:bg-amber-50 transition-colors inline-flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download PDF</span>
@@ -442,7 +448,7 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
       )}
 
       {/* Workspace Control Bar */}
-      <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 space-y-3.5 sm:space-y-4">
+      <div className="bg-white border border-stone-200/90 rounded-2xl p-3.5 sm:p-4 space-y-3.5 sm:space-y-4 shadow-xs">
         {/* Top Row: Languages + Mobile Study Options Toggle */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2" ref={langMenuRef}>
@@ -786,10 +792,10 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
                           setSelectedWordIndex(0);
                         }
                       }}
-                      className={`bg-white rounded-xl border p-4 sm:p-6 space-y-4 transition-colors ${
+                      className={`bg-white rounded-2xl border p-4 sm:p-6 space-y-4 transition-all ${
                         isSentenceActive
-                          ? 'border-indigo-700 shadow-sm'
-                          : 'border-slate-200 hover:border-slate-300'
+                          ? 'border-indigo-700 ring-1 ring-indigo-700/15 shadow-sm'
+                          : 'border-stone-200/90 hover:border-stone-300'
                       }`}
                     >
                       {/* Sentence Metadata Row */}
@@ -1048,8 +1054,8 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
 
         {/* Desktop Right Zone: Sticky Word-by-Word Linguistic & Grammar Inspector */}
         <aside className="hidden lg:block lg:col-span-5 lg:sticky lg:top-6 self-start">
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+          <div className="bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-xs">
+            <div className="px-5 py-3.5 bg-amber-50/50 border-b border-stone-200 flex items-center justify-between gap-3">
               <div className="text-xs text-slate-600">
                 <span className="font-semibold text-slate-900">Word Inspector</span>
                 <span className="mx-1.5" aria-hidden="true">·</span>

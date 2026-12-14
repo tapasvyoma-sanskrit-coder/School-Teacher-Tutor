@@ -30,7 +30,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return isVerified() && (
-        request.auth.token.email == 'tapas.vyoma@gmail.com' ||
+        request.auth.token.email in ['tapas.vyoma@gmail.com', 'taralsurpriya680@gmail.com'] ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }

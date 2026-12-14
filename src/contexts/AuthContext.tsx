@@ -20,11 +20,11 @@ import {
   updateDoc,
 } from 'firebase/firestore';
 import {
-  ADMIN_EMAIL,
   auth,
   db,
   googleProvider,
   handleFirestoreError,
+  isAdminEmail,
   OperationType,
 } from '../lib/firebase';
 import { sanitizeUserRegistration } from '../lib/validation';
@@ -314,9 +314,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     throw fatalError;
   }
 
-  const isAdmin = Boolean(
-    user?.emailVerified && user.email?.toLowerCase() === ADMIN_EMAIL
-  );
+  const isAdmin = Boolean(user?.emailVerified && isAdminEmail(user.email));
 
   return (
     <AuthContext.Provider

@@ -79,14 +79,14 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="bg-white border-b border-slate-200">
+      <header className="bg-white/95 backdrop-blur-md border-b border-stone-200/90">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2 md:gap-4">
           <button
             type="button"
             onClick={() => onSelectTab('study')}
             className="text-sm sm:text-base lg:text-lg font-bold tracking-tight text-slate-900 hover:text-indigo-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded min-h-[40px] flex items-center"
           >
-            शारदा संस्कृत-विद्या
+            सुप्रिया विद्या
           </button>
 
           <nav

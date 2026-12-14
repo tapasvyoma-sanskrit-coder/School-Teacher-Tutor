@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, ArrowRight, Layers, CheckCircle2, Clock, Download } from 'lucide-react';
+import { BookOpen, ArrowRight, Layers, CheckCircle2, Clock, Download, Quote } from 'lucide-react';
 import { CURRICULUM_CLASSES } from '../data/curriculum';
 
 interface LibraryViewProps {
@@ -33,24 +33,42 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
-      <div className="space-y-2 max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-          <span>Curriculum Archive</span>
-          <span aria-hidden="true">·</span>
-          <span>Classes 6 to 12</span>
-          <span aria-hidden="true">·</span>
-          <span>Modular Sanskrit Textbooks</span>
+      <section className="bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
+            <span className="font-semibold text-indigo-950">Curriculum Archive</span>
+            <span aria-hidden="true">·</span>
+            <span>Classes 6 to 12</span>
+            <span aria-hidden="true">·</span>
+            <span>Modular Sanskrit Textbooks</span>
+          </div>
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">
+            Class &amp; Textbook Library
+          </h1>
+          <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
+            Organized by class, textbook, and chapter so students and teachers can explore NCERT Sanskrit books from a calm, structured study workspace. Class 9 Sharada Chapters 1, 2, 10, and 11 are ready with full translations and grammar notes.
+          </p>
         </div>
-        <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">
-          Class & Textbook Library
-        </h1>
-        <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-          Organized by class, textbook, and chapter so teachers can guide students across all NCERT Sanskrit books from a single structured workspace. Class 9 Sharada Chapters 10 and 11 are currently active as complete demonstration lessons.
-        </p>
-      </div>
+
+        <div className="lg:col-span-5 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white p-6 sm:p-8 flex flex-col justify-center space-y-3 border-t lg:border-t-0 lg:border-l border-stone-200">
+          <div className="flex items-center gap-2 text-xs font-semibold text-amber-300 font-devanagari">
+            <Quote className="w-4 h-4 shrink-0" />
+            <span>पुस्तकालय-सुभाषितम् · On Study</span>
+          </div>
+          <blockquote className="space-y-2">
+            <p className="text-sm sm:text-base font-semibold text-amber-100 font-devanagari leading-relaxed">
+              आलस्यं हि मनुष्याणां शरीरस्थो महान् रिपुः ।<br />
+              नास्त्युद्यमसमो बन्धुः कृत्वा यं नावसीदति ॥
+            </p>
+            <p className="text-xs text-indigo-100/90 leading-relaxed">
+              Diligent study is a student’s greatest companion — one who engages with learning diligently never regrets it.
+            </p>
+          </blockquote>
+        </div>
+      </section>
 
       {/* Class Level Selector */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
+      <div className="bg-white border border-stone-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
         <div className="text-xs font-semibold text-slate-500 mb-3">
           Select Class Level
         </div>

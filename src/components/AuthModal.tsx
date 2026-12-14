@@ -186,15 +186,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onOpenAdmin }) => {
               {isSignedOut &&
                 (authModalMode === 'register'
                   ? 'Student & Teacher Registration'
-                  : 'Sign In to शारदा संस्कृत-विद्या')}
+                  : 'Sign In to सुप्रिया विद्या')}
               {isNewRegAfterGoogle && 'Complete Your Registration'}
               {isRegisteredAccount && 'My Account & Profile'}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               {isSignedOut &&
-                'Register or sign in with Google to track corrections and feedback.'}
+                'Login and registration are required to read chapters, view PDFs, and track feedback.'}
               {isNewRegAfterGoogle &&
-                'Save your details once to record your student or teacher profile.'}
+                'Save your details once to unlock all chapters and record your student or teacher profile.'}
               {isRegisteredAccount &&
                 'Manage your saved school details and translation preference.'}
             </p>
@@ -271,9 +271,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onOpenAdmin }) => {
                       Returning Students, Teachers & Admin
                     </p>
                     <p>
-                      Sign in securely using your Google account. First-time users
-                      will be guided to complete their class and school registration
-                      right after sign-in.
+                      Sign in with your Google account to read all Sanskrit lessons,
+                      textbook PDFs, and exercises. First-time users will complete a
+                      quick one-time registration right after sign-in.
                     </p>
                   </div>
                   <button

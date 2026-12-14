@@ -78,12 +78,15 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
           )}
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-2 max-w-3xl">
-            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
-              अभ्यासाद् जायते सिद्धिः — Textbook Exercises & Answer Key
+            <div className="text-xs font-medium text-amber-300 font-devanagari">
+              अभ्यासाद् जायते सिद्धिः · Chapter {chapter.chapterNumber} Practice
+            </div>
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-white">
+              Textbook Exercises &amp; Answer Key
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
               Interactive practice questions and teacher answer keys from Chapter {chapter.chapterNumber} ({chapter.titleTranslit}).
             </p>
           </div>
@@ -91,7 +94,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
           <button
             type="button"
             onClick={handleToggleAll}
-            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-900 text-white hover:bg-indigo-800 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
           >
             {revealAll ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             <span>{revealAll ? 'Hide All Answers' : 'Reveal All Answers'}</span>

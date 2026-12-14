@@ -31,11 +31,14 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
               />
             )}
           </div>
-          <div className="space-y-2 max-w-3xl">
-            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 font-devanagari">
+          <div className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-xs space-y-2">
+            <div className="text-xs font-medium text-amber-300 font-devanagari">
+              स्वाध्यायान्मा प्रमदः · {annex.pageRange}
+            </div>
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-white font-devanagari">
               {annex.title}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-indigo-100/90 max-w-3xl leading-relaxed">
               {annex.subtitle}
             </p>
           </div>
@@ -177,11 +180,14 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
               />
             )}
           </div>
-          <div className="space-y-2 max-w-3xl">
-            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 font-devanagari">
+          <div className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-xs space-y-2">
+            <div className="text-xs font-medium text-amber-300 font-devanagari">
+              साहित्यपरिचयः · {lit.pageRange}
+            </div>
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-white font-devanagari">
               {lit.title}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-indigo-100/90 max-w-3xl leading-relaxed">
               {lit.subtitle}
             </p>
           </div>
@@ -392,11 +398,14 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
               />
             )}
           </div>
-          <div className="space-y-2 max-w-3xl">
-            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 font-devanagari">
+          <div className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-xs space-y-2">
+            <div className="text-xs font-medium text-amber-300 font-devanagari">
+              व्यावहारिक-अभ्यासः · {p.pageRange}
+            </div>
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-white font-devanagari">
               {p.title}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-indigo-100/90 max-w-3xl leading-relaxed">
               {p.subtitle}
             </p>
           </div>
@@ -634,11 +643,14 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
             />
           )}
         </div>
-        <div className="space-y-2 max-w-3xl">
-          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            स्वाध्यायान्मा प्रमदः — 24 Tirthankaras & Sacred Tirthas
+        <div className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-xs space-y-2">
+          <div className="text-xs font-medium text-amber-300 font-devanagari">
+            स्वाध्यायान्मा प्रमदः · Cultural &amp; Heritage Annex
+          </div>
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-white">
+            24 Tirthankaras &amp; Sacred Tirthas
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-indigo-100/90 max-w-3xl leading-relaxed">
             Cultural and historical self-study annex from Chapter 10 listing the twenty-four Tirthankaras with their traditional emblems (लाञ्छनानि) and twelve renowned Jain pilgrimage centres across India.
           </p>
         </div>
