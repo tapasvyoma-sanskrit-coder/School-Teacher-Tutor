@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import type { ChapterContent } from '../types/curriculum';
 
@@ -6,9 +6,35 @@ interface ExercisesViewProps {
   chapter: ChapterContent;
 }
 
+const PromptWithUnderline: React.FC<{
+  prompt: string;
+  underlineText?: string;
+}> = ({ prompt, underlineText }) => {
+  if (!underlineText || !prompt.includes(underlineText)) {
+    return <>{prompt}</>;
+  }
+  const idx = prompt.indexOf(underlineText);
+  const before = prompt.slice(0, idx);
+  const after = prompt.slice(idx + underlineText.length);
+  return (
+    <>
+      {before}
+      <span className="underline decoration-indigo-700 decoration-2 underline-offset-4 font-bold text-indigo-950">
+        {underlineText}
+      </span>
+      {after}
+    </>
+  );
+};
+
 export const ExercisesView: React.FC<ExercisesViewProps> = ({ chapter }) => {
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [revealAll, setRevealAll] = useState(false);
+
+  useEffect(() => {
+    setRevealedIds({});
+    setRevealAll(false);
+  }, [chapter.id]);
 
   const toggleItem = (key: string) => {
     setRevealedIds((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -30,18 +56,20 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({ chapter }) => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div className="space-y-2 max-w-3xl">
-          <div className="flex items-center gap-2 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
             <span>Class 9</span>
             <span aria-hidden="true">·</span>
             <span className="font-devanagari">शारदा</span>
             <span aria-hidden="true">·</span>
-            <span>Pages 139–141</span>
+            <span className="font-devanagari">
+              {chapter.sanskritNumber}: {chapter.titleSanskrit}
+            </span>
           </div>
           <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            अभ्यासाद् जायते सिद्धिः — Exercises & Teacher Answer Key
+            अभ्यासाद् जायते सिद्धिः — Textbook Exercises & Answer Key
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Practice one-word questions, full-sentence comprehension, Samasa formation, active-voice conversion, and Sandhi exercises from Chapter 10.
+            Interactive practice questions and teacher answer keys from Chapter {chapter.chapterNumber} ({chapter.titleTranslit}).
           </p>
         </div>
 
@@ -70,6 +98,19 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({ chapter }) => {
               </span>
             </div>
 
+            {group.matchingOptions && group.matchingOptions.length > 0 && (
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs font-devanagari flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span className="font-semibold text-slate-600">
+                  ख-स्तम्भः (Match Options):
+                </span>
+                {group.matchingOptions.map((opt) => (
+                  <span key={opt} className="font-semibold text-indigo-950">
+                    {opt}
+                  </span>
+                ))}
+              </div>
+            )}
+
             <div className="divide-y divide-slate-100">
               {group.items.map((item, idx) => {
                 const key = `${group.id}-${idx}`;
@@ -85,7 +126,10 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({ chapter }) => {
                           {String(idx + 1).padStart(2, '0')}.
                         </span>
                         <p className="text-sm sm:text-base font-medium text-slate-900 font-devanagari leading-relaxed">
-                          {item.prompt}
+                          <PromptWithUnderline
+                            prompt={item.prompt}
+                            underlineText={item.underlineText}
+                          />
                         </p>
                       </div>
 
@@ -99,7 +143,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({ chapter }) => {
                           </div>
                           {item.note && (
                             <div className="text-xs text-slate-600 font-devanagari">
-                              नियमः / समासः — {item.note}
+                              नियमः / टिप्पणी — {item.note}
                             </div>
                           )}
                         </div>

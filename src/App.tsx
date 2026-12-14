@@ -13,7 +13,7 @@ const STORAGE_LANG_KEY = 'sanskrit_tutor_selected_languages';
 export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('study');
   const [activeChapterId, setActiveChapterId] = useState<string>(
-    'class-9-sharada-ch10'
+    'class-9-sharada-ch11'
   );
 
   const [selectedLanguages, setSelectedLanguages] = useState<TranslationLang[]>(() => {
@@ -61,7 +61,11 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <Header activeTab={activeTab} onSelectTab={setActiveTab} />
+      <Header
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        chapter={activeChapter}
+      />
 
       <main className="flex-1">
         {activeTab === 'library' && (
@@ -75,6 +79,7 @@ export function App() {
             chapter={activeChapter}
             selectedLanguages={selectedLanguages}
             onToggleLanguage={handleToggleLanguage}
+            onSelectChapter={handleOpenChapter}
           />
         )}
         {activeTab === 'glossary' && (

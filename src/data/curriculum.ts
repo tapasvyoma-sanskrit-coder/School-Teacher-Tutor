@@ -1,5 +1,6 @@
 import type { ClassLevel, ChapterContent } from '../types/curriculum';
 import { ch10NamoArihantanam } from './classes/class9/sharada/ch10_namo_arihantanam';
+import { ch11Varnochcharana2 } from './classes/class9/sharada/ch11_varnochcharana_2';
 
 export const CURRICULUM_CLASSES: ClassLevel[] = [
   {
@@ -148,6 +149,15 @@ export const CURRICULUM_CLASSES: ClassLevel[] = [
             status: 'ready',
             pageRange: 'Pages 127–144',
           },
+          {
+            id: 'class-9-sharada-ch11',
+            chapterNumber: 11,
+            sanskritNumber: 'एकादशः पाठः',
+            titleSanskrit: 'वर्णोच्चारण-शिक्षा २',
+            titleEnglish: 'Varnochcharana-Shiksha II — Five Internal Efforts (Abhyantara Prayatna)',
+            status: 'ready',
+            pageRange: 'Pages 145–160',
+          },
         ],
       },
       {
@@ -216,4 +226,5 @@ export const CURRICULUM_CLASSES: ClassLevel[] = [
 
 export const CHAPTER_CONTENT_REGISTRY: Record<string, ChapterContent> = {
   'class-9-sharada-ch10': ch10NamoArihantanam,
+  'class-9-sharada-ch11': ch11Varnochcharana2,
 };

@@ -1,26 +1,38 @@
 import React from 'react';
 import { BookOpen, BookMarked, ClipboardCheck, Compass } from 'lucide-react';
+import type { ChapterContent } from '../types/curriculum';
 
 export type ActiveTab = 'study' | 'glossary' | 'exercises' | 'heritage' | 'library';
 
 interface HeaderProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
+  chapter: ChapterContent;
 }
 
-const NAV_ITEMS: {
-  id: Exclude<ActiveTab, 'library'>;
-  label: string;
-  mobileLabel: string;
-  icon: React.ComponentType<{ className?: string }>;
-}[] = [
-  { id: 'study', label: 'Lesson Study', mobileLabel: 'Study', icon: BookOpen },
-  { id: 'glossary', label: 'Glossary & Prakrit', mobileLabel: 'Glossary', icon: BookMarked },
-  { id: 'exercises', label: 'Exercises', mobileLabel: 'Exercises', icon: ClipboardCheck },
-  { id: 'heritage', label: '24 Tirthankaras', mobileLabel: 'Heritage', icon: Compass },
-];
+export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab, chapter }) => {
+  const navItems: {
+    id: Exclude<ActiveTab, 'library'>;
+    label: string;
+    mobileLabel: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
+    { id: 'study', label: 'Lesson Study', mobileLabel: 'Study', icon: BookOpen },
+    {
+      id: 'glossary',
+      label: chapter.glossaryTabLabel ?? 'Glossary & Prakrit',
+      mobileLabel: 'Glossary',
+      icon: BookMarked,
+    },
+    { id: 'exercises', label: 'Exercises', mobileLabel: 'Exercises', icon: ClipboardCheck },
+    {
+      id: 'heritage',
+      label: chapter.swadhyayaTabLabel ?? '24 Tirthankaras',
+      mobileLabel: chapter.swadhyayaMobileLabel ?? 'Heritage',
+      icon: Compass,
+    },
+  ];
 
-export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
   return (
     <>
       <header className="bg-white border-b border-slate-200">
@@ -37,7 +49,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
           >
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
                 <button
@@ -78,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, onSelectTab }) => {
         className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-4 h-16 items-center">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const isActive = activeTab === item.id;
             const Icon = item.icon;
             return (

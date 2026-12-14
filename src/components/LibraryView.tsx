@@ -45,7 +45,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           Class & Textbook Library
         </h1>
         <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-          Organized by class, textbook, and chapter so teachers can guide students across all NCERT Sanskrit books from a single structured workspace. Class 9 Sharada Chapter 10 is currently active as the complete demonstration lesson.
+          Organized by class, textbook, and chapter so teachers can guide students across all NCERT Sanskrit books from a single structured workspace. Class 9 Sharada Chapters 10 and 11 are currently active as complete demonstration lessons.
         </p>
       </div>
 

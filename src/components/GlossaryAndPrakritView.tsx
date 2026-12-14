@@ -36,10 +36,11 @@ export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
           </span>
         </div>
         <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
-          सर्वं शब्देन भासते — Textbook Glossary & Prakrit Guide
+          सर्वं शब्देन भासते — {chapter.glossaryTabLabel ?? 'Textbook Glossary & Prakrit Guide'}
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Complete vocabulary list from pages 135–138 with grammatical identification, Sanskrit synonyms, Hindi glosses, and English meanings, followed by the textbook’s introduction to Prakrit languages.
+          {chapter.glossarySubtitle ??
+            'Complete vocabulary list from pages 135–138 with grammatical identification, Sanskrit synonyms, Hindi glosses, and English meanings, followed by the textbook’s introduction to Prakrit languages.'}
         </p>
       </div>
 
@@ -152,82 +153,175 @@ export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
         </div>
       </section>
 
-      {/* Prakrit Language Section */}
-      <section className="space-y-5 sm:space-y-6">
-        <div className="space-y-2 max-w-3xl">
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-devanagari">
-            {chapter.prakritNote.title}
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            {chapter.prakritNote.intro}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {chapter.prakritNote.dialects.map((dialect) => (
-            <div
-              key={dialect.name}
-              className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-1.5"
-            >
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
-                {dialect.name}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {dialect.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="p-4 sm:p-5 border-b border-slate-200">
-            <h3 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
-              प्राकृत-संस्कृत-तुलना (Prakrit to Sanskrit Equivalents)
-            </h3>
+      {/* Prakrit Language Section (Chapter 10) */}
+      {chapter.prakritNote && (
+        <section className="space-y-5 sm:space-y-6">
+          <div className="space-y-2 max-w-3xl">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-devanagari">
+              {chapter.prakritNote.title}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {chapter.prakritNote.intro}
+            </p>
           </div>
 
-          {/* Mobile Stacked Cards */}
-          <div className="md:hidden divide-y divide-slate-100">
-            {chapter.prakritNote.prakritSanskritPairs.map((pair) => (
-              <div key={pair.prakrit} className="p-4 space-y-1.5">
-                <div className="text-base font-bold text-indigo-900 font-devanagari">
-                  {pair.prakrit}
-                </div>
-                <div className="text-sm text-slate-800 font-devanagari">
-                  संस्कृतम्: {pair.sanskrit}
-                </div>
-                <div className="text-xs text-slate-600">{pair.meaning}</div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {chapter.prakritNote.dialects.map((dialect) => (
+              <div
+                key={dialect.name}
+                className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-1.5"
+              >
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
+                  {dialect.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {dialect.description}
+                </p>
               </div>
             ))}
           </div>
 
-          {/* Desktop Table */}
-          <div className="hidden md:block overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
-                  <th className="py-3 px-4">प्राकृतवाक्यम् (Prakrit)</th>
-                  <th className="py-3 px-4">संस्कृतरूपान्तरम् (Sanskrit)</th>
-                  <th className="py-3 px-4">English Meaning</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
-                {chapter.prakritNote.prakritSanskritPairs.map((pair) => (
-                  <tr key={pair.prakrit}>
-                    <td className="py-3 px-4 font-semibold text-indigo-900 font-devanagari text-base">
-                      {pair.prakrit}
-                    </td>
-                    <td className="py-3 px-4 text-slate-800 font-devanagari text-base">
-                      {pair.sanskrit}
-                    </td>
-                    <td className="py-3 px-4 text-slate-600">{pair.meaning}</td>
+          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-slate-200">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
+                प्राकृत-संस्कृत-तुलना (Prakrit to Sanskrit Equivalents)
+              </h3>
+            </div>
+
+            {/* Mobile Stacked Cards */}
+            <div className="md:hidden divide-y divide-slate-100">
+              {chapter.prakritNote.prakritSanskritPairs.map((pair) => (
+                <div key={pair.prakrit} className="p-4 space-y-1.5">
+                  <div className="text-base font-bold text-indigo-900 font-devanagari">
+                    {pair.prakrit}
+                  </div>
+                  <div className="text-sm text-slate-800 font-devanagari">
+                    संस्कृतम्: {pair.sanskrit}
+                  </div>
+                  <div className="text-xs text-slate-600">{pair.meaning}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                    <th className="py-3 px-4">प्राकृतवाक्यम् (Prakrit)</th>
+                    <th className="py-3 px-4">संस्कृतरूपान्तरम् (Sanskrit)</th>
+                    <th className="py-3 px-4">English Meaning</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-sm">
+                  {chapter.prakritNote.prakritSanskritPairs.map((pair) => (
+                    <tr key={pair.prakrit}>
+                      <td className="py-3 px-4 font-semibold text-indigo-900 font-devanagari text-base">
+                        {pair.prakrit}
+                      </td>
+                      <td className="py-3 px-4 text-slate-800 font-devanagari text-base">
+                        {pair.sanskrit}
+                      </td>
+                      <td className="py-3 px-4 text-slate-600">{pair.meaning}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* Phonetics & Varna Comparison Tables (Chapter 11) */}
+      {chapter.phoneticsNotes && (
+        <section className="space-y-5 sm:space-y-6">
+          <div className="space-y-2 max-w-3xl">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-devanagari">
+              {chapter.phoneticsNotes.title}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {chapter.phoneticsNotes.intro}
+            </p>
+          </div>
+
+          <div className="space-y-5">
+            {chapter.phoneticsNotes.tables.map((tbl) => (
+              <div
+                key={tbl.id}
+                className="bg-white border border-slate-200 rounded-xl overflow-hidden"
+              >
+                <div className="p-4 sm:p-5 border-b border-slate-200">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
+                    {tbl.title}
+                  </h3>
+                </div>
+
+                {/* Mobile Stacked Cards */}
+                <div className="md:hidden divide-y divide-slate-100">
+                  {tbl.rows.map((row, rIdx) => (
+                    <div key={`${tbl.id}-m-${rIdx}`} className="p-4 space-y-2">
+                      <div className="text-xs font-bold text-indigo-900 font-devanagari">
+                        {row[0]}
+                      </div>
+                      <div className="space-y-1.5 text-xs">
+                        {row.slice(1).map((cell, cIdx) => (
+                          <div key={`${tbl.id}-mc-${rIdx}-${cIdx}`} className="bg-slate-50 rounded-lg p-2.5">
+                            <div className="font-semibold text-slate-500 font-devanagari">
+                              {tbl.columns[cIdx + 1]}
+                            </div>
+                            <div className="text-slate-800 font-devanagari mt-0.5 leading-relaxed">
+                              {cell}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                        {tbl.columns.map((col) => (
+                          <th key={col} className="py-3 px-4 font-devanagari">
+                            {col}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 text-sm">
+                      {tbl.rows.map((row, rIdx) => (
+                        <tr key={`${tbl.id}-r-${rIdx}`} className="align-top">
+                          {row.map((cell, cIdx) => (
+                            <td
+                              key={`${tbl.id}-c-${rIdx}-${cIdx}`}
+                              className={`py-3 px-4 font-devanagari leading-relaxed ${
+                                cIdx === 0
+                                  ? 'font-semibold text-indigo-950 whitespace-nowrap'
+                                  : 'text-slate-700'
+                              }`}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {chapter.phoneticsNotes.footnote && (
+            <p className="text-xs text-slate-500 font-devanagari">
+              {chapter.phoneticsNotes.footnote}
+            </p>
+          )}
+        </section>
+      )}
     </div>
   );
 };

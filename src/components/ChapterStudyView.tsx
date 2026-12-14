@@ -15,11 +15,14 @@ import type {
   TranslationLang,
   WordAnalysis,
 } from '../types/curriculum';
+import { CHAPTER_CONTENT_REGISTRY } from '../data/curriculum';
+import { PhoneticDiagramCard } from './PhoneticDiagrams';
 
 interface ChapterStudyViewProps {
   chapter: ChapterContent;
   selectedLanguages: TranslationLang[];
   onToggleLanguage: (lang: TranslationLang) => void;
+  onSelectChapter?: (chapterId: string) => void;
 }
 
 type HighlightFilter =
@@ -205,8 +208,11 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
   chapter,
   selectedLanguages,
   onToggleLanguage,
+  onSelectChapter,
 }) => {
-  const [activeSectionId, setActiveSectionId] = useState<string>('sec-1');
+  const [activeSectionId, setActiveSectionId] = useState<string>(
+    chapter.sections[0]?.id ?? 'sec-1'
+  );
   const [textMode, setTextMode] = useState<'mula' | 'padaccheda'>('mula');
   const [viewMode, setViewMode] = useState<'section' | 'focus'>('section');
   const [highlightFilter, setHighlightFilter] = useState<HighlightFilter>('none');
@@ -214,6 +220,14 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
   const [expandedTables, setExpandedTables] = useState<Record<number, boolean>>({});
   const [showMobileOptions, setShowMobileOptions] = useState<boolean>(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false);
+
+  const readyChapters = useMemo(
+    () =>
+      Object.values(CHAPTER_CONTENT_REGISTRY).sort(
+        (a, b) => a.chapterNumber - b.chapterNumber
+      ),
+    []
+  );
 
   const allSentences = useMemo(
     () => chapter.sections.flatMap((sec) => sec.sentences),
@@ -224,6 +238,14 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
     allSentences[0]?.id ?? 1
   );
   const [selectedWordIndex, setSelectedWordIndex] = useState<number>(0);
+
+  useEffect(() => {
+    setActiveSectionId(chapter.sections[0]?.id ?? 'sec-1');
+    setSelectedSentenceId(chapter.sections[0]?.sentences[0]?.id ?? 1);
+    setSelectedWordIndex(0);
+    setExpandedTables({});
+    setMobileSheetOpen(false);
+  }, [chapter.id, chapter.sections]);
 
   useEffect(() => {
     if (!mobileSheetOpen) return;
@@ -308,25 +330,53 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-6">
       {/* Chapter Context Header */}
-      <div className="space-y-1.5 sm:space-y-2">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
-          <span>Class 9</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-devanagari">शारदा (Sharada)</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-devanagari">{chapter.sanskritNumber}</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-mono-tabular">{allSentences.length} Sentences</span>
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+            <span>Class 9</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-devanagari">शारदा (Sharada)</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-devanagari">{chapter.sanskritNumber}</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono-tabular">{allSentences.length} Sentences</span>
+          </div>
+
+          {onSelectChapter && readyChapters.length > 1 && (
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+              {readyChapters.map((ch) => {
+                const isCurrent = ch.id === chapter.id;
+                return (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    onClick={() => onSelectChapter(ch.id)}
+                    className={`px-3 py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                      isCurrent
+                        ? 'bg-indigo-900 border-indigo-900 text-white font-semibold'
+                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
+                    }`}
+                  >
+                    <span className="font-mono-tabular">Ch. {ch.chapterNumber}:</span>{' '}
+                    <span className="font-devanagari">{ch.titleSanskrit}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
-        <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">
-          <span className="font-devanagari">{chapter.titleSanskrit}</span>{' '}
-          <span className="text-slate-500 font-semibold">
-            — {chapter.titleTranslit}
-          </span>
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
-          {chapter.subtitle}
-        </p>
+
+        <div className="space-y-1.5">
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">
+            <span className="font-devanagari">{chapter.titleSanskrit}</span>{' '}
+            <span className="text-slate-500 font-semibold">
+              — {chapter.titleTranslit}
+            </span>
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
+            {chapter.subtitle}
+          </p>
+        </div>
       </div>
 
       {/* Workspace Control Bar */}
@@ -495,7 +545,7 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
-              All 8 Sections
+              All {chapter.sections.length} Sections
             </button>
           </div>
 
@@ -581,6 +631,10 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
                   alt={section.illustration.alt}
                   caption={section.illustration.caption}
                 />
+              )}
+
+              {showIllustrations && section.diagramKey && (
+                <PhoneticDiagramCard diagramKey={section.diagramKey} />
               )}
 
               <div className="space-y-4">

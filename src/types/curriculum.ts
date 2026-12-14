@@ -45,6 +45,13 @@ export interface SentenceItem {
   words: WordAnalysis[];
 }
 
+export type PhoneticDiagramKey =
+  | 'sthana-karana'
+  | 'prayatna-degrees'
+  | 'samvrta-akara'
+  | 'flute-analogy'
+  | 'varna-classification';
+
 export interface ChapterSection {
   id: string;
   number: string;
@@ -56,6 +63,7 @@ export interface ChapterSection {
     alt: string;
     caption: string;
   };
+  diagramKey?: PhoneticDiagramKey;
   sentences: SentenceItem[];
 }
 
@@ -74,13 +82,49 @@ export interface PrakritNote {
   prakritSanskritPairs: { prakrit: string; sanskrit: string; meaning: string }[];
 }
 
+export interface PhoneticsComparisonTable {
+  id: string;
+  title: string;
+  columns: string[];
+  rows: string[][];
+}
+
+export interface PhoneticsNotes {
+  title: string;
+  intro: string;
+  tables: PhoneticsComparisonTable[];
+  footnote?: string;
+}
+
+export interface SwadhyayaAnnex {
+  title: string;
+  subtitle: string;
+  pageRange: string;
+  sutrasTitle: string;
+  sutras: { number: string; sutra: string; meaning: string }[];
+  matrixTitle: string;
+  matrixSubtitle: string;
+  varnaMatrix: {
+    sthana: string;
+    varnaGroup: string;
+    karana: string;
+    samvrtaSvara: string;
+    vivrtaSvara: string;
+    sprshta: string;
+    ishatSprshta: string;
+    ishadVivrta: string;
+  }[];
+}
+
 export interface ExerciseGroup {
   id: string;
   number: string;
   titleSanskrit: string;
   titleEnglish: string;
+  matchingOptions?: string[];
   items: {
     prompt: string;
+    underlineText?: string;
     answer: string;
     note?: string;
   }[];
@@ -104,13 +148,20 @@ export interface ChapterContent {
   titleSanskrit: string;
   titleTranslit: string;
   subtitle: string;
+  pageRange?: string;
+  glossaryTabLabel?: string;
+  glossarySubtitle?: string;
+  swadhyayaTabLabel?: string;
+  swadhyayaMobileLabel?: string;
   sections: ChapterSection[];
   glossary: GlossaryEntry[];
-  prakritNote: PrakritNote;
+  prakritNote?: PrakritNote;
+  phoneticsNotes?: PhoneticsNotes;
   exercises: ExerciseGroup[];
-  tirthankaras: TirthankaraEntry[];
-  tirthas: TirthaEntry[];
-  culturalHighlights: { title: string; body: string }[];
+  tirthankaras?: TirthankaraEntry[];
+  tirthas?: TirthaEntry[];
+  culturalHighlights?: { title: string; body: string }[];
+  swadhyayaAnnex?: SwadhyayaAnnex;
 }
 
 export interface ChapterSummary {
