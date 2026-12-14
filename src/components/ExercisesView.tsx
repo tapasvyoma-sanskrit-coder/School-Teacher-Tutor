@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import type { ChapterContent } from '../types/curriculum';
+import { ChapterDropdown } from './ChapterDropdown';
 
 interface ExercisesViewProps {
   chapter: ChapterContent;
+  onSelectChapter?: (chapterId: string) => void;
 }
 
 const PromptWithUnderline: React.FC<{
@@ -27,7 +29,10 @@ const PromptWithUnderline: React.FC<{
   );
 };
 
-export const ExercisesView: React.FC<ExercisesViewProps> = ({ chapter }) => {
+export const ExercisesView: React.FC<ExercisesViewProps> = ({
+  chapter,
+  onSelectChapter,
+}) => {
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [revealAll, setRevealAll] = useState(false);
 
@@ -54,8 +59,8 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({ chapter }) => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-        <div className="space-y-2 max-w-3xl">
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
             <span>Class 9</span>
             <span aria-hidden="true">·</span>
@@ -65,22 +70,33 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({ chapter }) => {
               {chapter.sanskritNumber}: {chapter.titleSanskrit}
             </span>
           </div>
-          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            अभ्यासाद् जायते सिद्धिः — Textbook Exercises & Answer Key
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Interactive practice questions and teacher answer keys from Chapter {chapter.chapterNumber} ({chapter.titleTranslit}).
-          </p>
+          {onSelectChapter && (
+            <ChapterDropdown
+              activeChapterId={chapter.id}
+              onSelectChapter={onSelectChapter}
+            />
+          )}
         </div>
 
-        <button
-          type="button"
-          onClick={handleToggleAll}
-          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-900 text-white hover:bg-indigo-800 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
-        >
-          {revealAll ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          <span>{revealAll ? 'Hide All Answers' : 'Reveal All Answers'}</span>
-        </button>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div className="space-y-2 max-w-3xl">
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              अभ्यासाद् जायते सिद्धिः — Textbook Exercises & Answer Key
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Interactive practice questions and teacher answer keys from Chapter {chapter.chapterNumber} ({chapter.titleTranslit}).
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleToggleAll}
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-900 text-white hover:bg-indigo-800 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+          >
+            {revealAll ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            <span>{revealAll ? 'Hide All Answers' : 'Reveal All Answers'}</span>
+          </button>
+        </div>
       </div>
 
       <div className="space-y-5 sm:space-y-6">

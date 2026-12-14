@@ -15,8 +15,8 @@ import type {
   TranslationLang,
   WordAnalysis,
 } from '../types/curriculum';
-import { CHAPTER_CONTENT_REGISTRY } from '../data/curriculum';
 import { PhoneticDiagramCard } from './PhoneticDiagrams';
+import { ChapterDropdown } from './ChapterDropdown';
 
 interface ChapterStudyViewProps {
   chapter: ChapterContent;
@@ -221,14 +221,6 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
   const [showMobileOptions, setShowMobileOptions] = useState<boolean>(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false);
 
-  const readyChapters = useMemo(
-    () =>
-      Object.values(CHAPTER_CONTENT_REGISTRY).sort(
-        (a, b) => a.chapterNumber - b.chapterNumber
-      ),
-    []
-  );
-
   const allSentences = useMemo(
     () => chapter.sections.flatMap((sec) => sec.sentences),
     [chapter]
@@ -271,18 +263,16 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
         ? [{ ...parentSection, sentences: [activeSentence] }]
         : [];
     }
-    if (activeSectionId === 'all') return chapter.sections;
-    return chapter.sections.filter((sec) => sec.id === activeSectionId);
+    const matched = chapter.sections.filter((sec) => sec.id === activeSectionId);
+    return matched.length > 0 ? matched : chapter.sections.slice(0, 1);
   }, [activeSectionId, activeSentence, chapter.sections, viewMode]);
 
   const handleSelectSection = (sectionId: string) => {
     setActiveSectionId(sectionId);
-    if (sectionId !== 'all') {
-      const targetSec = chapter.sections.find((s) => s.id === sectionId);
-      if (targetSec && targetSec.sentences[0]) {
-        setSelectedSentenceId(targetSec.sentences[0].id);
-        setSelectedWordIndex(0);
-      }
+    const targetSec = chapter.sections.find((s) => s.id === sectionId);
+    if (targetSec && targetSec.sentences[0]) {
+      setSelectedSentenceId(targetSec.sentences[0].id);
+      setSelectedWordIndex(0);
     }
   };
 
@@ -342,27 +332,11 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
             <span className="font-mono-tabular">{allSentences.length} Sentences</span>
           </div>
 
-          {onSelectChapter && readyChapters.length > 1 && (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-              {readyChapters.map((ch) => {
-                const isCurrent = ch.id === chapter.id;
-                return (
-                  <button
-                    key={ch.id}
-                    type="button"
-                    onClick={() => onSelectChapter(ch.id)}
-                    className={`px-3 py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
-                      isCurrent
-                        ? 'bg-indigo-900 border-indigo-900 text-white font-semibold'
-                        : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    <span className="font-mono-tabular">Ch. {ch.chapterNumber}:</span>{' '}
-                    <span className="font-devanagari">{ch.titleSanskrit}</span>
-                  </button>
-                );
-              })}
-            </div>
+          {onSelectChapter && (
+            <ChapterDropdown
+              activeChapterId={chapter.id}
+              onSelectChapter={onSelectChapter}
+            />
           )}
         </div>
 
@@ -508,45 +482,30 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
           </div>
         </div>
 
-        {/* Section Navigator + Karaka Highlighter */}
+        {/* Sub-chapter / Part Dropdown + Karaka Highlighter */}
         <div className="pt-3 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
-            {chapter.sections.map((sec) => {
-              const isActive = viewMode === 'section' && activeSectionId === sec.id;
-              return (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => {
-                    setViewMode('section');
-                    handleSelectSection(sec.id);
-                  }}
-                  className={`px-3 py-2 sm:py-1.5 min-h-[44px] sm:min-h-0 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    isActive
-                      ? 'bg-slate-900 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  <span className="font-devanagari">{sec.number}</span>
-                  <span className="mx-1.5 opacity-50">·</span>
-                  <span className="font-devanagari">{sec.titleSanskrit}</span>
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => {
-                setViewMode('section');
-                handleSelectSection('all');
-              }}
-              className={`px-3 py-2 sm:py-1.5 min-h-[44px] sm:min-h-0 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                viewMode === 'section' && activeSectionId === 'all'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 flex-1 min-w-0">
+            <label
+              htmlFor="section-select"
+              className="text-xs font-semibold text-slate-500 whitespace-nowrap font-devanagari shrink-0"
             >
-              All {chapter.sections.length} Sections
-            </button>
+              उपपाठः / भागः (Part {chapter.sections.findIndex((s) => s.id === activeSectionId) + 1}/{chapter.sections.length}):
+            </label>
+            <select
+              id="section-select"
+              value={activeSectionId}
+              onChange={(e) => {
+                setViewMode('section');
+                handleSelectSection(e.target.value);
+              }}
+              className="w-full lg:max-w-md min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-devanagari focus:outline-none focus:ring-2 focus:ring-indigo-600 cursor-pointer"
+            >
+              {chapter.sections.map((sec) => (
+                <option key={sec.id} value={sec.id}>
+                  {sec.number}. {sec.titleSanskrit} ({sec.pageRange})
+                </option>
+              ))}
+            </select>
           </div>
 
           <div

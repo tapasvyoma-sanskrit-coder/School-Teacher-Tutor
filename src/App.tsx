@@ -5,6 +5,9 @@ import { ChapterStudyView } from './components/ChapterStudyView';
 import { GlossaryAndPrakritView } from './components/GlossaryAndPrakritView';
 import { ExercisesView } from './components/ExercisesView';
 import { HeritageView } from './components/HeritageView';
+import { FeedbackView } from './components/FeedbackView';
+import { AdminDashboardView } from './components/AdminDashboardView';
+import { AuthModal } from './components/AuthModal';
 import { CHAPTER_CONTENT_REGISTRY } from './data/curriculum';
 import type { TranslationLang } from './types/curriculum';
 
@@ -55,6 +58,13 @@ export function App() {
     }
   };
 
+  const handleSelectChapter = (chapterId: string) => {
+    if (CHAPTER_CONTENT_REGISTRY[chapterId]) {
+      setActiveChapterId(chapterId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const activeChapter =
     CHAPTER_CONTENT_REGISTRY[activeChapterId] ??
     CHAPTER_CONTENT_REGISTRY['class-9-sharada-ch10'];
@@ -79,22 +89,44 @@ export function App() {
             chapter={activeChapter}
             selectedLanguages={selectedLanguages}
             onToggleLanguage={handleToggleLanguage}
-            onSelectChapter={handleOpenChapter}
+            onSelectChapter={handleSelectChapter}
           />
         )}
         {activeTab === 'glossary' && (
-          <GlossaryAndPrakritView chapter={activeChapter} />
+          <GlossaryAndPrakritView
+            chapter={activeChapter}
+            onSelectChapter={handleSelectChapter}
+          />
         )}
-        {activeTab === 'exercises' && <ExercisesView chapter={activeChapter} />}
-        {activeTab === 'heritage' && <HeritageView chapter={activeChapter} />}
+        {activeTab === 'exercises' && (
+          <ExercisesView
+            chapter={activeChapter}
+            onSelectChapter={handleSelectChapter}
+          />
+        )}
+        {activeTab === 'heritage' && (
+          <HeritageView
+            chapter={activeChapter}
+            onSelectChapter={handleSelectChapter}
+          />
+        )}
+        {activeTab === 'feedback' && (
+          <FeedbackView
+            activeChapterId={activeChapterId}
+            onSelectChapter={handleSelectChapter}
+          />
+        )}
+        {activeTab === 'admin' && <AdminDashboardView />}
       </main>
+
+      <AuthModal onOpenAdmin={() => setActiveTab('admin')} />
 
       <footer className="bg-white border-t border-slate-200 mt-12 pb-20 md:pb-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <div className="text-center sm:text-left font-medium text-slate-700">
             Supriya Taral - Sanskrit Teacher
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               type="button"
               onClick={() => setActiveTab('library')}
@@ -108,6 +140,13 @@ export function App() {
               className="min-h-[40px] md:min-h-0 px-2 hover:text-slate-900 transition-colors cursor-pointer"
             >
               Lesson Study
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('feedback')}
+              className="min-h-[40px] md:min-h-0 px-2 hover:text-slate-900 transition-colors cursor-pointer"
+            >
+              Feedback & Corrections
             </button>
           </div>
         </div>

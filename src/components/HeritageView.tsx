@@ -1,29 +1,44 @@
 import React from 'react';
 import type { ChapterContent } from '../types/curriculum';
+import { ChapterDropdown } from './ChapterDropdown';
 
 interface HeritageViewProps {
   chapter: ChapterContent;
+  onSelectChapter?: (chapterId: string) => void;
 }
 
-export const HeritageView: React.FC<HeritageViewProps> = ({ chapter }) => {
+export const HeritageView: React.FC<HeritageViewProps> = ({
+  chapter,
+  onSelectChapter,
+}) => {
   if (chapter.swadhyayaAnnex) {
     const annex = chapter.swadhyayaAnnex;
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
-        <div className="space-y-2 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span>Class 9</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-devanagari">शारदा</span>
-            <span aria-hidden="true">·</span>
-            <span>{annex.pageRange}</span>
+        <div className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span>Class 9</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-devanagari">शारदा</span>
+              <span aria-hidden="true">·</span>
+              <span>{annex.pageRange}</span>
+            </div>
+            {onSelectChapter && (
+              <ChapterDropdown
+                activeChapterId={chapter.id}
+                onSelectChapter={onSelectChapter}
+              />
+            )}
           </div>
-          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 font-devanagari">
-            {annex.title}
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            {annex.subtitle}
-          </p>
+          <div className="space-y-2 max-w-3xl">
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 font-devanagari">
+              {annex.title}
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {annex.subtitle}
+            </p>
+          </div>
         </div>
 
         {/* Paniniya-Shiksha Sutras (Page 158) */}
@@ -144,20 +159,30 @@ export const HeritageView: React.FC<HeritageViewProps> = ({ chapter }) => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
-      <div className="space-y-2 max-w-3xl">
-        <div className="flex items-center gap-2 text-xs text-slate-500">
-          <span>Class 9</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-devanagari">शारदा</span>
-          <span aria-hidden="true">·</span>
-          <span>Pages 142–144</span>
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div className="flex items-center gap-2 text-xs text-slate-500">
+            <span>Class 9</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-devanagari">शारदा</span>
+            <span aria-hidden="true">·</span>
+            <span>Pages 142–144</span>
+          </div>
+          {onSelectChapter && (
+            <ChapterDropdown
+              activeChapterId={chapter.id}
+              onSelectChapter={onSelectChapter}
+            />
+          )}
         </div>
-        <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
-          स्वाध्यायान्मा प्रमदः — 24 Tirthankaras & Sacred Tirthas
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Cultural and historical self-study annex from Chapter 10 listing the twenty-four Tirthankaras with their traditional emblems (लाञ्छनानि) and twelve renowned Jain pilgrimage centres across India.
-        </p>
+        <div className="space-y-2 max-w-3xl">
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            स्वाध्यायान्मा प्रमदः — 24 Tirthankaras & Sacred Tirthas
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Cultural and historical self-study annex from Chapter 10 listing the twenty-four Tirthankaras with their traditional emblems (लाञ्छनानि) and twelve renowned Jain pilgrimage centres across India.
+          </p>
+        </div>
       </div>
 
       {/* Cultural Highlights */}

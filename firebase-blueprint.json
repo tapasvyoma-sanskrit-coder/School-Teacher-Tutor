@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered student, teacher, or parent profile linked to Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified email address from Google Sign-In."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Display name entered during registration."
+        },
+        "userType": {
+          "type": "string",
+          "enum": ["student", "teacher", "parent"],
+          "description": "Academic role selected by the user."
+        },
+        "classGrade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Class or grade level (e.g., Class 9)."
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Optional school or institution name."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["english", "kannada", "bengali"],
+          "description": "Preferred translation language."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user"],
+          "description": "Standard user role; admin privileges are bootstrapped via verified email or /admins."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial registration."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of most recent login."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "fullName",
+        "userType",
+        "classGrade",
+        "schoolName",
+        "preferredLanguage",
+        "role",
+        "createdAt",
+        "updatedAt",
+        "lastLoginAt"
+      ]
+    },
+    "FeedbackEntry": {
+      "title": "FeedbackEntry",
+      "description": "User-submitted text correction, translation suggestion, or general feedback.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the user submitting the feedback."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Name of the submitting user."
+        },
+        "authorEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified email of the submitting user."
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Target chapter identifier or 'general'."
+        },
+        "chapterTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Human-readable chapter label."
+        },
+        "sectionOrPage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Optional sentence, section, or page reference."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["correction", "translation", "grammar", "feedback"],
+          "description": "Classification of the comment or correction."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1500,
+          "description": "Body of the correction or feedback."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "reviewed", "resolved"],
+          "description": "Moderation status controlled by Admin."
+        },
+        "adminNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 800,
+          "description": "Response or resolution note written by Admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last modification."
+        }
+      },
+      "required": [
+        "authorUid",
+        "authorName",
+        "authorEmail",
+        "chapterId",
+        "chapterTitle",
+        "sectionOrPage",
+        "category",
+        "message",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin membership record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Admin email address."
+        }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered user profiles; contains PII (email) so reads are strictly restricted to owner or admin."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackEntry" },
+      "description": "Comments, corrections, and feedback submitted by authenticated users; readable by author or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role records; client writes forbidden."
+    }
+  }
+}

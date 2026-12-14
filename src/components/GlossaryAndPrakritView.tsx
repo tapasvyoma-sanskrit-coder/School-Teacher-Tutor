@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { Search } from 'lucide-react';
 import type { ChapterContent } from '../types/curriculum';
+import { ChapterDropdown } from './ChapterDropdown';
 
 interface GlossaryAndPrakritViewProps {
   chapter: ChapterContent;
+  onSelectChapter?: (chapterId: string) => void;
 }
 
 export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
   chapter,
+  onSelectChapter,
 }) => {
   const [query, setQuery] = useState('');
 
@@ -25,23 +28,33 @@ export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
       {/* Header */}
-      <div className="space-y-2 max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-          <span>Class 9</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-devanagari">शारदा</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-devanagari">
-            {chapter.sanskritNumber}: {chapter.titleSanskrit}
-          </span>
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            <span>Class 9</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-devanagari">शारदा</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-devanagari">
+              {chapter.sanskritNumber}: {chapter.titleSanskrit}
+            </span>
+          </div>
+          {onSelectChapter && (
+            <ChapterDropdown
+              activeChapterId={chapter.id}
+              onSelectChapter={onSelectChapter}
+            />
+          )}
         </div>
-        <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
-          सर्वं शब्देन भासते — {chapter.glossaryTabLabel ?? 'Textbook Glossary & Prakrit Guide'}
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          {chapter.glossarySubtitle ??
-            'Complete vocabulary list from pages 135–138 with grammatical identification, Sanskrit synonyms, Hindi glosses, and English meanings, followed by the textbook’s introduction to Prakrit languages.'}
-        </p>
+        <div className="space-y-2 max-w-3xl">
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            सर्वं शब्देन भासते — {chapter.glossaryTabLabel ?? 'Textbook Glossary & Prakrit Guide'}
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {chapter.glossarySubtitle ??
+              'Complete vocabulary list from pages 135–138 with grammatical identification, Sanskrit synonyms, Hindi glosses, and English meanings, followed by the textbook’s introduction to Prakrit languages.'}
+          </p>
+        </div>
       </div>
 
       {/* Glossary Section */}
