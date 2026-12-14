@@ -16,6 +16,8 @@ export const ch01Sections: ChapterSection[] = [
         padaccheda: 'संस्कृतम् | भारतदेशस्य | सम्पदस्ति (सम्पत् + अस्ति) |',
         translations: {
           english: 'Sanskrit is the wealth of the nation of India.',
+          hindi: 'संस्कृत भारतदेश की सम्पदा है।',
+          telugu: 'సంస్కృతం భారతదేశపు సంపద.',
           kannada: 'ಸಂಸ್ಕೃತವು ಭಾರತದೇಶದ ಸಂಪತ್ತಾಗಿದೆ.',
           bengali: 'সংস্কৃত ভারতবর্ষের সম্পদ।',
         },
@@ -63,6 +65,8 @@ export const ch01Sections: ChapterSection[] = [
         padaccheda: 'अस्मिन् | भारतीयानाम् | ज्ञानवैभवम् | सञ्चितम् | अस्ति |',
         translations: {
           english: 'In this (language), the glory of knowledge of Indians is stored.',
+          hindi: 'इसमें भारतीयों का ज्ञान-वैभव संचित है।',
+          telugu: 'దీనిలో భారతీయుల జ్ఞానవైభవం నిక్షిప్తమై ఉంది.',
           kannada: 'ಇದರಲ್ಲಿ ಭಾರತೀಯರ ಜ್ಞಾನವೈಭವವು ಸಂಗ್ರಹಿತವಾಗಿದೆ.',
           bengali: 'এতে ভারতীয়দের জ্ঞানের বৈভব সঞ্চিত আছে।',
         },
@@ -114,6 +118,8 @@ export const ch01Sections: ChapterSection[] = [
         padaccheda: 'संस्कृताध्ययनेन | मानवः | सुसंस्कृतः | भवति |',
         translations: {
           english: 'By studying Sanskrit, a human being becomes well-cultured.',
+          hindi: 'संस्कृत के अध्ययन से मनुष्य सुसंस्कृत होता है।',
+          telugu: 'సంస్కృత అధ్యయనం వలన మానవుడు సుసంస్కృతుడు అవుతాడు.',
           kannada: 'ಸಂಸ್ಕೃತದ ಅಧ್ಯಯನದಿಂದ ಮಾನವನು ಸುಸಂಸ್ಕೃತನಾಗುತ್ತಾನೆ.',
           bengali: 'সংস্কৃত অধ্যয়নের দ্বারা মানুষ সুসংস্কৃত হয়।',
         },
@@ -168,6 +174,8 @@ export const ch01Sections: ChapterSection[] = [
         padaccheda: 'भारतीयभाषाणाम् | सुचारुरूपेण | अध्ययनार्थम् | संस्कृतम् | नितराम् | अपेक्षितम् | अस्ति |',
         translations: {
           english: 'For the thorough and graceful study of Indian languages, Sanskrit is deeply essential.',
+          hindi: 'भारतीय भाषाओं के सुचारु रूप से अध्ययन के लिए संस्कृत अत्यन्त आवश्यक है।',
+          telugu: 'భారతీయ భాషలను చక్కగా, సమగ్రంగా అధ్యయనం చేయడానికి సంస్కృతం ఎంతగానో అవసరం.',
           kannada: 'ಭಾರತೀಯ ಭಾಷೆಗಳನ್ನು ಸುಂದರವಾಗಿ ಹಾಗೂ ಸಮರ್ಪಕವಾಗಿ ಅಧ್ಯಯನ ಮಾಡಲು ಸಂಸ್ಕೃತವು ಅತ್ಯಂತ ಅಗತ್ಯವಾಗಿದೆ.',
           bengali: 'ভারতীয় ভাষাগুলির সুন্দর ও সঠিকভাবে অধ্যয়নের জন্য সংস্কৃত একান্তভাবে আবশ্যক।',
         },
@@ -246,6 +254,8 @@ export const ch01Sections: ChapterSection[] = [
         padaccheda: 'संस्कृताध्ययनेन | किम् | किम् | साधितम् | भवति | इति | विषयम् | अधिकृत्य | कविना | सुन्दरम् | गीतम् | प्रस्तुतम् |',
         translations: {
           english: 'Focusing on the theme of all that is accomplished through the study of Sanskrit, a beautiful song has been presented by the poet.',
+          hindi: 'संस्कृत के अध्ययन से क्या-क्या सिद्ध होता है—इस विषय को आधार बनाकर कवि द्वारा एक सुन्दर गीत प्रस्तुत किया गया है।',
+          telugu: 'సంస్కృత అధ్యయనం ద్వారా ఏమేమి సాధించబడతాయో అనే అంశాన్ని ఆధారంగా చేసుకొని కవి ఒక సుందరమైన గీతాన్ని సమర్పించారు.',
           kannada: 'ಸಂಸ್ಕೃತಾಧ್ಯಯನದಿಂದ ಏನೆಲ್ಲಾ ಸಾಧಿತವಾಗುತ್ತದೆ ಎಂಬ ವಿಷಯವನ್ನು ಆಧರಿಸಿ ಕವಿಯಿಂದ ಸುಂದರವಾದ ಗೀತೆಯು ಪ್ರಸ್ತುತಪಡಿಸಲ್ಪಟ್ಟಿದೆ.',
           bengali: 'সংস্কৃত অধ্যয়নের মাধ্যমে কী কী সাধিত হয়—এই বিষয়টি অবলম্বন করে কবি একটি সুন্দর গান উপস্থাপন করেছেন।',
         },
@@ -352,6 +362,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             'Sanskrit is the accomplisher of Indian unity; Sanskrit is the bestower of Indianness; Sanskrit is the revealer of the radiance of the mass of knowledge; Sanskrit is ever the giver of streams of bliss.',
+          hindi:
+            'संस्कृत भारतीय एकता को साधने वाली है; संस्कृत भारतीयत्व को सँवारने वाली है; संस्कृत ज्ञानराशि की प्रभा को दिखाने वाली है; और संस्कृत सदा आनन्दधारा प्रदान करने वाली है।',
+          telugu:
+            'భారతీయ ఐక్యతను సాధించేది సంస్కృతం; భారతీయత్వాన్ని పెంపొందించేది సంస్కృతం; జ్ఞానరాశి యొక్క ప్రకాశాన్ని చూపేది సంస్కృతం; ఎల్లప్పుడూ ఆనందప్రవాహాన్ని అందించేది సంస్కృతం.',
           kannada:
             'ಭಾರತೀಯ ಏಕತೆಯನ್ನು ಸಾಧಿಸುವುದು ಸಂಸ್ಕೃತ, ಭಾರತೀಯತೆಯನ್ನು ಸಂಪಾದಿಸುವುದು ಸಂಸ್ಕೃತ, ಜ್ಞಾನರಾಶಿಯ ಪ್ರಭೆಯನ್ನು ತೋರಿಸುವುದು ಸಂಸ್ಕೃತ, ಮತ್ತು ಸದಾ ಆನಂದದ ಪರಂಪರೆಯನ್ನು ನೀಡುವುದು ಸಂಸ್ಕೃತವಾಗಿದೆ.',
           bengali:
@@ -436,6 +450,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             'Sanskrit is the purifier of every mind; Sanskrit is the refiner of all speech; Sanskrit is the inspirer toward the noble path; Sanskrit is the builder of a multitude of virtues.',
+          hindi:
+            'संस्कृत प्रत्येक मन को संस्कारित करने वाली है; संस्कृत समस्त वाणियों को परिष्कृत करने वाली है; संस्कृत सन्मार्ग की प्रेरणा देने वाली है; और संस्कृत सद्गुणों के समूह को जोड़ने वाली है।',
+          telugu:
+            'ప్రతి మనస్సునూ సంస్కరించేది సంస్కృతం; సమస్త వాక్కులను పరిష్కరించేది సంస్కృతం; సన్మార్గ ప్రేరణను ఇచ్చేది సంస్కృతం; సద్గుణాల సమూహాన్ని కూర్చేది సంస్కృతం.',
           kannada:
             'ಎಲ್ಲರ ಮನಸ್ಸನ್ನು ಸಂಸ್ಕರಿಸುವುದು ಸಂಸ್ಕೃತ, ಎಲ್ಲ ವಾಣಿಗಳನ್ನು ಪರಿಷ್ಕರಿಸುವುದು ಸಂಸ್ಕೃತ, ಸನ್ಮಾರ್ಗದ ಪ್ರೇರಣೆಯನ್ನು ನೀಡುವುದು ಸಂಸ್ಕೃತ, ಮತ್ತು ಸದ್ಗುಣಗಳ ಸಮೂಹವನ್ನು ಬೆಸೆಯುವುದು ಸಂಸ್ಕೃತವಾಗಿದೆ.',
           bengali:
@@ -507,6 +525,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             'Sanskrit is the expander of universal brotherhood; Sanskrit is the creator of unity among all beings; Sanskrit is the establisher of peace everywhere; Sanskrit is the founder of the five moral virtues (Panchasheela).',
+          hindi:
+            'संस्कृत विश्वबन्धुत्व का विस्तार करने वाली है; संस्कृत समस्त प्राणियों में एकता लाने वाली है; संस्कृत सर्वत्र शान्ति की स्थापना करने वाली है; और संस्कृत पञ्चशील की प्रतिष्ठा करने वाली है।',
+          telugu:
+            'విశ్వబంధుత్వాన్ని విస్తరింపజేసేది సంస్కృతం; సమస్త ప్రాణులలో ఐక్యతను కలిగించేది సంస్కృతం; అంతటా శాంతిని స్థాపించేది సంస్కృతం; పంచశీలాలను ప్రతిష్ఠించేది సంస్కృతం.',
           kannada:
             'ವಿಶ್ವಬಾಂಧವ್ಯವನ್ನು ವಿಸ್ತರಿಸುವುದು ಸಂಸ್ಕೃತ, ಸಕಲ ಜೀವಿಗಳ ಏಕತೆಯನ್ನು ಮೂಡಿಸುವುದು ಸಂಸ್ಕೃತ, ಎಲ್ಲೆಡೆಯೂ ಶಾಂತಿಯನ್ನು ಸ್ಥಾಪಿಸುವುದು ಸಂಸ್ಕೃತ, ಹಾಗೂ ಪಂಚಶೀಲ ತತ್ತ್ವಗಳನ್ನು ಪ್ರತಿಷ್ಠಾಪಿಸುವುದು ಸಂಸ್ಕೃತವಾಗಿದೆ.',
           bengali:
@@ -595,6 +617,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             'Sanskrit embodies the vow of sacrifice, contentment, and service; Sanskrit is endowed with devotion to global welfare; Sanskrit is the confluence of wisdom and science; Sanskrit awakens both worldly prosperity and spiritual liberation.',
+          hindi:
+            'संस्कृत त्याग, सन्तोष और सेवा-व्रत का प्रतीक है; संस्कृत विश्वकल्याण की निष्ठा से युक्त है; संस्कृत ज्ञान और विज्ञान का सम्मेलन है; तथा संस्कृत भुक्ति (भौतिक समृद्धि) और मुक्ति (मोक्ष) दोनों को जागृत करने वाली है।',
+          telugu:
+            'త్యాగం, సంతోషం, సేవావ్రత స్వరూపమైనది సంస్కృతం; విశ్వకళ్యాణ నిష్ఠతో కూడినది సంస్కృతం; జ్ఞాన విజ్ఞానాల సమ్మేళనమైనది సంస్కృతం; భుక్తి మరియు ముక్తి రెండింటినీ మేల్కొలిపేది సంస్కృతం.',
           kannada:
             'ತ್ಯಾಗ, ಸಂತೋಷ ಮತ್ತು ಸೇವಾ ವ್ರತವನ್ನು ಸಾರುವುದು ಸಂಸ್ಕೃತ, ವಿಶ್ವಕಲ್ಯಾಣದ ನಿಷ್ಠೆಯಿಂದ ಕೂಡಿರುವುದು ಸಂಸ್ಕೃತ, ಜ್ಞಾನ-ವಿಜ್ಞಾನಗಳ ಸಮ್ಮೇಳನವಾಗಿರುವುದು ಸಂಸ್ಕೃತ, ಹಾಗೂ ಭುಕ್ತಿ ಮತ್ತು ಮುಕ್ತಿಗಳೆರಡನ್ನೂ ಉದ್ದೀಪನಗೊಳಿಸುವುದು ಸಂಸ್ಕೃತವಾಗಿದೆ.',
           bengali:
@@ -666,6 +692,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             'Sanskrit is the bestower of Dharma, Artha, Kama, and Moksha; Sanskrit gives excellence in both this world and the next; Sanskrit grants righteous action, knowledge, and devotion; Sanskrit is rooted in truth, auspicious, and beautiful.',
+          hindi:
+            'संस्कृत धर्म, अर्थ, काम और मोक्ष को प्रदान करने वाली है; संस्कृत इस लोक और परलोक दोनों में उत्कर्ष देने वाली है; संस्कृत कर्म, ज्ञान और भक्ति देने वाली है; तथा संस्कृत सत्यनिष्ठ, कल्याणकारी (शिव) और सुन्दर है।',
+          telugu:
+            'ధర్మ, అర్థ, కామ, మోక్షాలను ప్రసాదించేది సంస్కృతం; ఇహలోక పరలోకాలలో ఉత్కర్షను ఇచ్చేది సంస్కృతం; కర్మను, జ్ఞానాన్ని, భక్తిని అనుగ్రహించేది సంస్కృతం; సత్యనిష్ఠమైనది, శుభకరమైనది (శివం), సుందరమైనది సంస్కృతం.',
           kannada:
             'ಧರ್ಮ, ಅರ್ಥ, ಕಾಮ, ಮೋಕ್ಷಗಳನ್ನು ನೀಡುವುದು ಸಂಸ್ಕೃತ; ಇಹಲೋಕ ಹಾಗೂ ಪರಲೋಕದ ಉತ್ಕರ್ಷವನ್ನು ಕೊಡುವುದು ಸಂಸ್ಕೃತ; ಕರ್ಮ, ಜ್ಞಾನ, ಭಕ್ತಿಗಳನ್ನು ಕರುಣಿಸುವುದು ಸಂಸ್ಕೃತ; ಸತ್ಯನಿಷ್ಠವೂ, ಶಿವವೂ (ಮಂಗಳಕರವೂ), ಸುಂದರವೂ ಆಗಿರುವುದು ಸಂಸ್ಕೃತವಾಗಿದೆ.',
           bengali:
@@ -765,6 +795,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             'Sanskrit is a pleasure-grove of graceful words; Sanskrit is a fountain-house of charming sweetness; Sanskrit fills the mind of the entire world with wonder; Sanskrit is the memorial of our ancestors’ glory.',
+          hindi:
+            'संस्कृत शब्द-लालित्य का क्रीड़ा-उपवन है; संस्कृत मनोहर माधुर्य की धारा का गृह है; संस्कृत समस्त विश्व के चित्त को चमत्कृत करने वाली है; और संस्कृत हमारे पूर्वजों के यश का स्मारक है।',
+          telugu:
+            'శబ్ద లాలిత్యానికి క్రీడావనమైనది సంస్కృతం; మనోహరమైన మాధుర్య ప్రవాహానికి నిలయమైనది సంస్కృతం; విశ్వమంతటి మనస్సునూ అబ్బురపరిచేది సంస్కృతం; మన పూర్వజుల కీర్తికి స్మారకమైనది సంస్కృతం.',
           kannada:
             'ಶಬ್ದಲಾಲಿತ್ಯದ ಕ್ರೀಡಾವನವಾಗಿರುವುದು ಸಂಸ್ಕೃತ, ಸುಂದರವಾದ ಮಾಧುರ್ಯಧಾರೆಯ ಮನೆಯಾಗಿರುವುದು ಸಂಸ್ಕೃತ, ವಿಶ್ವದ ಮನಸ್ಸನ್ನು ಚಮತ್ಕಾರಗೊಳಿಸುವುದು ಸಂಸ್ಕೃತ, ಹಾಗೂ ಪೂರ್ವಜರ ಯಶಸ್ಸನ್ನು ಸ್ಮರಿಸುವಂತೆ ಮಾಡುವುದು ಸಂಸ್ಕೃತವಾಗಿದೆ.',
           bengali:
@@ -857,6 +891,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             '1. The Sanskrit language accomplishes the unity of Indians, fosters Indianness, reveals the radiance of the treasury of knowledge, and always generates an unbroken stream of joy.',
+          hindi:
+            '१. संस्कृत भाषा भारतीयों की एकता को सिद्ध करती है, भारतीयता को पुष्ट करती है, ज्ञानसमूह की प्रभा को दिखाती है तथा सदा आनन्द की अविरल धारा उत्पन्न करती है।',
+          telugu:
+            '౧. సంస్కృత భాష భారతీయుల ఐక్యతను సాధిస్తుంది, భారతీయత్వాన్ని పెంపొందిస్తుంది, జ్ఞానసమూహం యొక్క తేజస్సును చూపుతుంది మరియు ఎల్లప్పుడూ ఆనందపరంపరను కలిగిస్తుంది.',
           kannada:
             '೧. ಸಂಸ್ಕೃತ ಭಾಷೆಯು ಭಾರತೀಯರ ಐಕ್ಯವನ್ನು ಸಾಧಿಸುತ್ತದೆ, ಭಾರತೀಯತ್ವವನ್ನು ಸಂಪಾದಿಸುತ್ತದೆ, ಜ್ಞಾನಸಮೂಹದ ಪ್ರಭೆಯನ್ನು ತೋರಿಸುತ್ತದೆ ಮತ್ತು ಸದಾ ಆನಂದದ ಪರಂಪರೆಯನ್ನೇ ಉಂಟುಮಾಡುತ್ತದೆ.',
           bengali:
@@ -916,6 +954,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             '2. Sanskrit purifies the minds of all people, refines their speech, shows the noble path, and produces a whole host of good virtues.',
+          hindi:
+            '२. संस्कृत सभी लोगों के मन को शुद्ध करती है, वाणी का परिष्कार करती है, सन्मार्ग दिखाती है और सद्गुणों का समूह उत्पन्न करती है।',
+          telugu:
+            '౨. సంస్కృతం ప్రజలందరి మనస్సులను శుద్ధి చేస్తుంది, వాక్కును సంస్కరిస్తుంది, సన్మార్గాన్ని చూపుతుంది మరియు సద్గుణాల సమూహాన్ని ఉత్పన్నం చేస్తుంది.',
           kannada:
             '೨. ಸಂಸ್ಕೃತವು ಎಲ್ಲ ಜನರ ಮನಸ್ಸನ್ನು ಶುದ್ಧೀಕರಿಸುತ್ತದೆ, ಮಾತುಗಳನ್ನು ಪರಿಷ್ಕರಿಸುತ್ತದೆ, ಸನ್ಮಾರ್ಗವನ್ನು ತೋರಿಸುತ್ತದೆ ಮತ್ತು ಸದ್ಗುಣಗಳ ಸಮೂಹವನ್ನೇ ಉತ್ಪಾದಿಸುತ್ತದೆ.',
           bengali:
@@ -975,6 +1017,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             '3. Sanskrit nurtures universal brotherhood, teaches the oneness of all living beings, establishes peace everywhere, and leads people into the way of the well-known five moral disciplines (Panchasheela).',
+          hindi:
+            '३. संस्कृत विश्वबन्धुत्व को बढ़ाती है, समस्त प्राणियों की एकता का बोध कराती है, सर्वत्र शान्ति स्थापित करती है और प्रसिद्ध पञ्चशील के मार्ग का अनुसरण कराती है।',
+          telugu:
+            '౩. సంస్కృతం విశ్వబంధుత్వాన్ని పెంపొందిస్తుంది, సమస్త ప్రాణుల ఐక్యతను బోధిస్తుంది, అంతటా శాంతిని నెలకొల్పుతుంది మరియు ప్రసిద్ధమైన పంచశీల మార్గంలో నడిపిస్తుంది.',
           kannada:
             '೩. ಸಂಸ್ಕೃತವು ವಿಶ್ವಬಾಂಧವ್ಯವನ್ನು ಬೆಳೆಸುತ್ತದೆ, ಎಲ್ಲ ಪ್ರಾಣಿಗಳ ಐಕ್ಯವನ್ನೂ ಬೋಧಿಸುತ್ತದೆ, ಎಲ್ಲೆಡೆಯೂ ಶಾಂತಿಯನ್ನು ಪ್ರತಿಷ್ಠಾಪಿಸುತ್ತದೆ ಮತ್ತು ಪ್ರಸಿದ್ಧವಾದ ಪಂಚಶೀಲಗಳ ರೀತಿಯನ್ನು ಅನುಸರಿಸುವಂತೆ ಮಾಡುತ್ತದೆ.',
           bengali:
@@ -1035,6 +1081,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             '4. Through Sanskrit one attains the vow of renunciation, joy, and a spirit of service; the awareness that the welfare of the world alone is our duty; the thought that knowledge and science must be harmonized; and the path of both worldly fulfilment and liberation.',
+          hindi:
+            '४. संस्कृत के द्वारा त्याग, सन्तोष और सेवा-भाव का व्रत, विश्व का कल्याण ही कर्तव्य है—यह ज्ञान, ज्ञान-विज्ञान का समन्वय करना चाहिए—यह विचार, तथा भोग और मोक्ष दोनों का मार्ग प्राप्त होता है।',
+          telugu:
+            '౪. సంస్కృతం ద్వారా త్యాగం, సంతోషం, సేవాభావ వ్రతమూ, ప్రపంచ శ్రేయస్సే కర్తవ్యమనే జ్ఞానమూ, జ్ఞాన-విజ్ఞానాలను సమన్వయం చేయాలనే ఆలోచనా, భోగ-మోక్షాల మార్గమూ లభిస్తాయి.',
           kannada:
             '೪. ತ್ಯಾಗ, ಸಂತೋಷ ಮತ್ತು ಸೇವಾಬುದ್ಧಿಯ ವ್ರತವೂ, ಪ್ರಪಂಚದ ಮಂಗಳವನ್ನೇ ಮಾಡಬೇಕು ಎಂಬ ಜ್ಞಾನವೂ, ಜ್ಞಾನ-ವಿಜ್ಞಾನಗಳನ್ನು ಸಮನ್ವಯಗೊಳಿಸಬೇಕು ಎಂಬ ವಿಚಾರವೂ, ಭೋಗ ಹಾಗೂ ಮೋಕ್ಷಗಳ ಮಾರ್ಗವೂ ಸಂಸ್ಕೃತದಿಂದ ಲಭ್ಯವಾಗುತ್ತವೆ.',
           bengali:
@@ -1099,6 +1149,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             '5. Through Sanskrit, elevation is attained both in this world and the next. The means for Dharma, Kama, Artha, and Moksha are obtained through Sanskrit. Sanskrit is the instrument to practice devotion, attain knowledge, and perform noble action. Therefore, Sanskrit is Truth, Auspiciousness, and Beauty.',
+          hindi:
+            '५. इहलोक और परलोक में संस्कृत से ही उत्कर्ष प्राप्त होता है। धर्म, काम, अर्थ और मोक्ष के साधन भी संस्कृत से ही मिलते हैं। भक्ति का आचरण करने, ज्ञान प्राप्त करने और सत्कर्म करने का साधन संस्कृत ही है। अतः संस्कृत सत्य, शिव और सुन्दर है।',
+          telugu:
+            '౫. ఇహలోకంలోనూ పరలోకంలోనూ సంస్కృతం వలన ఉత్కర్ష లభిస్తుంది. ధర్మ, కామ, అర్థ, మోక్షాల సాధనాలు కూడా సంస్కృతం ద్వారానే దొరుకుతాయి. భక్తిని ఆచరించడానికి, జ్ఞానాన్ని పొందడానికి మరియు కర్మను చేయడానికి సంస్కృతమే సాధనం. కనుక సంస్కృతం సత్యం, శివం, సుందరం.',
           kannada:
             '೫. ಇಹಲೋಕದಲ್ಲಿಯೂ ಪರಲೋಕದಲ್ಲಿಯೂ ಸಂಸ್ಕೃತದಿಂದ ಉತ್ಕರ್ಷವು ಲಭಿಸುತ್ತದೆ. ಧರ್ಮ, ಕಾಮ, ಅರ್ಥ ಮತ್ತು ಮೋಕ್ಷಗಳ ಸಾಧನಗಳೂ ಸಂಸ್ಕೃತದಿಂದಲೇ ದೊರೆಯುತ್ತವೆ. ಭಕ್ತಿಯನ್ನು ಆಚರಿಸಲು, ಜ್ಞಾನವನ್ನು ಪಡೆಯಲು ಹಾಗೂ ಕರ್ಮವನ್ನು ಮಾಡಲು ಸಂಸ್ಕೃತವೇ ಸಾಧನವಾಗಿದೆ. ಆದ್ದರಿಂದ ಸಂಸ್ಕೃತವು ಸತ್ಯವೂ, ಶಿವವೂ, ಸುಂದರವೂ ಆಗಿದೆ.',
           bengali:
@@ -1166,6 +1220,10 @@ export const ch01Sections: ChapterSection[] = [
         translations: {
           english:
             '6. Graceful verses stand like trees in the forest of Sanskrit. For a seeker, Sanskrit is as refreshing as a cool pavilion of sweetness and beauty. By listening to Sanskrit, people across the entire world experience wonder. Thus, such Sanskrit is the radiant indicator of the vast renown earned by our Indian ancestors.',
+          hindi:
+            '६. ललित पद्य संस्कृत-वन में वृक्षों के समान शोभायमान हैं। अन्वेषक के लिए संस्कृत माधुर्य और सौन्दर्य के शीतल गृह के समान आह्लादकारी है। संस्कृत के श्रवण से समग्र विश्व के लोग चमत्कार का अनुभव करते हैं। अतः ऐसी संस्कृत हमारे भारतीय पूर्वजों द्वारा अर्जित कीर्तिराशि की द्योतक है।',
+          telugu:
+            '౬. లలితమైన పద్యాలు సంస్కృత వనంలో వృక్షాల వలె ఉంటాయి. అన్వేషకులకు సంస్కృతం మాధుర్య, సౌందర్యాలతో కూడిన చల్లని గృహం వలె ఆహ్లాదకరంగా ఉంటుంది. సంస్కృతాన్ని వినడం ద్వారా ప్రపంచమంతటా ప్రజలు అద్భుతాన్ని పొందుతారు. కనుక ఇటువంటి సంస్కృతం మన భారతీయ పూర్వజులు సంపాదించిన కీర్తిరాశికి ద్యోతకం.',
           kannada:
             '೬. ಲಲಿತ ಪದ್ಯಗಳು ಸಂಸ್ಕೃತವನದಲ್ಲಿ ವೃಕ್ಷಗಳಂತಿವೆ. ಅನ್ವೇಷಕರಿಗೆ ಸಂಸ್ಕೃತವು ಮಾಧುರ್ಯ ಮತ್ತು ಸೌಂದರ್ಯಗಳ ಶೀತಲಗೃಹದಂತೆ ಆಹ್ಲಾದಕರವಾಗಿದೆ. ಸಂಸ್ಕೃತದ ಶ್ರವಣದಿಂದ ಇಡೀ ಪ್ರಪಂಚದ ಜನರು ಚಮತ್ಕಾರವನ್ನು ಪಡೆಯುತ್ತಾರೆ. ಆದುದರಿಂದಲೇ ಇಂತಹ ಸಂಸ್ಕೃತವು ನಮ್ಮ ಭಾರತೀಯ ಪೂರ್ವಜರು ಸಂಪಾದಿಸಿದ ಕೀರ್ತಿರಾಶಿಯ ದ್ಯೋತಕವಾಗಿದೆ.',
           bengali:

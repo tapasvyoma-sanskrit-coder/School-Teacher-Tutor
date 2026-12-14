@@ -312,8 +312,8 @@ export const FeedbackView: React.FC<FeedbackViewProps> = ({
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
               Spot a typo in Devanagari text, a Sandhi/Samasa nuance, or an
-              English/Kannada/Bengali translation improvement? Submit it below
-              so Supriya Taral can review and update the lesson.
+              English/Hindi/Telugu/Kannada/Bengali translation improvement?
+              Submit it below so Supriya Taral can review and update the lesson.
             </p>
           </div>
           <ChapterDropdown

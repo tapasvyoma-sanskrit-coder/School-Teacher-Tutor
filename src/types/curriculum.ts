@@ -1,4 +1,9 @@
-export type TranslationLang = 'english' | 'kannada' | 'bengali';
+export type TranslationLang =
+  | 'english'
+  | 'hindi'
+  | 'telugu'
+  | 'kannada'
+  | 'bengali';
 
 export type KarakaTag =
   | 'कर्तृकारकम्'
@@ -39,6 +44,8 @@ export interface SentenceItem {
   padaccheda: string;
   translations: {
     english: string;
+    hindi: string;
+    telugu: string;
     kannada: string;
     bengali: string;
   };

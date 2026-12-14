@@ -250,7 +250,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               Built for All Classes & Textbooks
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-              Every class, book, and chapter follows a unified Sanskrit curriculum schema: full text segmentation, karaka-vibhakti grammar tags, sandhi/samasa analysis, trilingual translations (English, Kannada, Bengali), glossary, and answer keys.
+              Every class, book, and chapter follows a unified Sanskrit curriculum schema: full text segmentation, karaka-vibhakti grammar tags, sandhi/samasa analysis, multilingual translations (English, Hindi, Telugu, Kannada, Bengali), glossary, and answer keys.
             </p>
           </div>
         </div>

@@ -1,7 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  Check,
+  Languages,
   Image as ImageIcon,
   Table as TableIcon,
   BookOpen,
@@ -24,6 +27,7 @@ interface ChapterStudyViewProps {
   chapter: ChapterContent;
   selectedLanguages: TranslationLang[];
   onToggleLanguage: (lang: TranslationLang) => void;
+  onSetLanguages?: (langs: TranslationLang[]) => void;
   onSelectChapter?: (chapterId: string) => void;
 }
 
@@ -47,10 +51,17 @@ const KARAKA_FILTER_OPTIONS: { value: HighlightFilter; label: string }[] = [
   { value: 'has_samasa', label: 'समासः युक्तपदानि (Compound Words)' },
 ];
 
-const LANGUAGE_OPTIONS: { id: TranslationLang; label: string; nativeLabel: string }[] = [
+const LANGUAGE_OPTIONS: {
+  id: TranslationLang;
+  label: string;
+  nativeLabel: string;
+  fontClass?: string;
+}[] = [
   { id: 'english', label: 'English', nativeLabel: 'English' },
-  { id: 'kannada', label: 'Kannada', nativeLabel: 'ಕನ್ನಡ' },
-  { id: 'bengali', label: 'Bengali', nativeLabel: 'বাংলা' },
+  { id: 'hindi', label: 'Hindi', nativeLabel: 'हिन्दी', fontClass: 'font-devanagari' },
+  { id: 'telugu', label: 'Telugu', nativeLabel: 'తెలుగు', fontClass: 'font-telugu' },
+  { id: 'kannada', label: 'Kannada', nativeLabel: 'ಕನ್ನಡ', fontClass: 'font-kannada' },
+  { id: 'bengali', label: 'Bengali', nativeLabel: 'বাংলা', fontClass: 'font-bengali' },
 ];
 
 function doesWordMatchFilter(word: WordAnalysis, filter: HighlightFilter): boolean {
@@ -210,6 +221,7 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
   chapter,
   selectedLanguages,
   onToggleLanguage,
+  onSetLanguages,
   onSelectChapter,
 }) => {
   const [activeSectionId, setActiveSectionId] = useState<string>(
@@ -223,6 +235,8 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
   const [showMobileOptions, setShowMobileOptions] = useState<boolean>(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState<boolean>(false);
   const [showPdfPreview, setShowPdfPreview] = useState<boolean>(false);
+  const [langMenuOpen, setLangMenuOpen] = useState<boolean>(false);
+  const langMenuRef = useRef<HTMLDivElement>(null);
 
   const allSentences = useMemo(
     () => chapter.sections.flatMap((sec) => sec.sentences),
@@ -241,7 +255,26 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
     setExpandedTables({});
     setMobileSheetOpen(false);
     setShowPdfPreview(false);
+    setLangMenuOpen(false);
   }, [chapter.id, chapter.sections]);
+
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLangMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [langMenuOpen]);
 
   useEffect(() => {
     if (!mobileSheetOpen) return;
@@ -412,34 +445,122 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
       <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 space-y-3.5 sm:space-y-4">
         {/* Top Row: Languages + Mobile Study Options Toggle */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500 w-full sm:w-auto sm:mr-1">
-              Translation Languages:
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2" ref={langMenuRef}>
+            <span className="text-xs font-semibold text-slate-500 whitespace-nowrap">
+              Translation Language:
             </span>
-            <div className="grid grid-cols-3 sm:flex gap-2 w-full sm:w-auto">
-              {LANGUAGE_OPTIONS.map((lang) => {
-                const isSelected = selectedLanguages.includes(lang.id);
-                return (
-                  <button
-                    key={lang.id}
-                    type="button"
-                    onClick={() => onToggleLanguage(lang.id)}
-                    aria-pressed={isSelected}
-                    className={`px-3 py-2 sm:py-1.5 min-h-[44px] sm:min-h-0 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
-                      isSelected
-                        ? 'bg-indigo-900 border-indigo-900 text-white'
-                        : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    {lang.nativeLabel}
-                    {lang.id !== 'english' && (
-                      <span className="hidden sm:inline ml-1 opacity-75">
-                        ({lang.label})
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+            <div className="relative w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => setLangMenuOpen((v) => !v)}
+                aria-expanded={langMenuOpen}
+                aria-haspopup="listbox"
+                className="w-full sm:w-auto min-h-[44px] sm:min-h-[36px] px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 transition-colors inline-flex items-center justify-between gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+              >
+                <span className="inline-flex items-center gap-2 truncate">
+                  <Languages className="w-3.5 h-3.5 text-indigo-800 shrink-0" />
+                  <span className="truncate">
+                    {selectedLanguages.length === 1 &&
+                    selectedLanguages[0] === 'english'
+                      ? 'English (Default)'
+                      : LANGUAGE_OPTIONS.filter((o) =>
+                          selectedLanguages.includes(o.id)
+                        )
+                          .map((o) => o.label)
+                          .join(', ')}
+                  </span>
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-slate-500 shrink-0 transition-transform ${
+                    langMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {langMenuOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Select translation languages"
+                  className="absolute left-0 mt-1.5 w-full sm:w-64 bg-white border border-slate-200 rounded-xl shadow-lg z-30 py-1.5"
+                >
+                  <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    Select Languages to Display
+                  </div>
+                  {LANGUAGE_OPTIONS.map((lang) => {
+                    const isSelected = selectedLanguages.includes(lang.id);
+                    const isOnlySelected =
+                      isSelected && selectedLanguages.length === 1;
+                    return (
+                      <button
+                        key={lang.id}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        disabled={isOnlySelected}
+                        onClick={() => onToggleLanguage(lang.id)}
+                        className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 transition-colors ${
+                          isOnlySelected
+                            ? 'text-indigo-950 bg-indigo-50/70 cursor-default'
+                            : 'text-slate-800 hover:bg-slate-50 cursor-pointer'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
+                              isSelected
+                                ? 'bg-indigo-900 border-indigo-900 text-white'
+                                : 'border-slate-300 bg-white'
+                            }`}
+                          >
+                            {isSelected && <Check className="w-3 h-3" />}
+                          </span>
+                          <span className={`font-medium truncate ${lang.fontClass ?? ''}`}>
+                            {lang.nativeLabel}
+                          </span>
+                          {lang.id !== 'english' && (
+                            <span className="text-slate-500">({lang.label})</span>
+                          )}
+                          {lang.id === 'english' && (
+                            <span className="text-[11px] text-indigo-700 font-medium">
+                              Default
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                  {onSetLanguages && (
+                    <div className="mt-1 pt-1.5 px-3 pb-1 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSetLanguages(['english']);
+                          setLangMenuOpen(false);
+                        }}
+                        className="text-[11px] font-semibold text-slate-600 hover:text-indigo-900 cursor-pointer"
+                      >
+                        English Only
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSetLanguages([
+                            'english',
+                            'hindi',
+                            'telugu',
+                            'kannada',
+                            'bengali',
+                          ]);
+                          setLangMenuOpen(false);
+                        }}
+                        className="text-[11px] font-semibold text-indigo-800 hover:text-indigo-950 cursor-pointer"
+                      >
+                        Select All 5
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
@@ -778,10 +899,30 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
                             </p>
                           </div>
                         )}
+                        {selectedLanguages.includes('hindi') && (
+                          <div className="grid grid-cols-1 sm:grid-cols-12 gap-0.5 sm:gap-3 text-sm">
+                            <span className="sm:col-span-2 text-xs font-semibold text-slate-500 pt-0.5 font-devanagari">
+                              हिन्दी (Hindi)
+                            </span>
+                            <p className="sm:col-span-10 text-slate-700 leading-relaxed font-devanagari">
+                              {sentence.translations.hindi}
+                            </p>
+                          </div>
+                        )}
+                        {selectedLanguages.includes('telugu') && (
+                          <div className="grid grid-cols-1 sm:grid-cols-12 gap-0.5 sm:gap-3 text-sm">
+                            <span className="sm:col-span-2 text-xs font-semibold text-slate-500 pt-0.5 font-telugu">
+                              తెలుగు (Telugu)
+                            </span>
+                            <p className="sm:col-span-10 text-slate-700 leading-relaxed font-telugu">
+                              {sentence.translations.telugu}
+                            </p>
+                          </div>
+                        )}
                         {selectedLanguages.includes('kannada') && (
                           <div className="grid grid-cols-1 sm:grid-cols-12 gap-0.5 sm:gap-3 text-sm">
                             <span className="sm:col-span-2 text-xs font-semibold text-slate-500 pt-0.5 font-kannada">
-                              ಕನ್ನಡ
+                              ಕನ್ನಡ (Kannada)
                             </span>
                             <p className="sm:col-span-10 text-slate-700 leading-relaxed font-kannada">
                               {sentence.translations.kannada}
@@ -791,7 +932,7 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
                         {selectedLanguages.includes('bengali') && (
                           <div className="grid grid-cols-1 sm:grid-cols-12 gap-0.5 sm:gap-3 text-sm">
                             <span className="sm:col-span-2 text-xs font-semibold text-slate-500 pt-0.5 font-bengali">
-                              বাংলা
+                              বাংলা (Bengali)
                             </span>
                             <p className="sm:col-span-10 text-slate-700 leading-relaxed font-bengali">
                               {sentence.translations.bengali}

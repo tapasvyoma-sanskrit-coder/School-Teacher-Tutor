@@ -51,7 +51,7 @@ service cloud.firestore {
         && data.userType is string && data.userType in ['student', 'teacher', 'parent']
         && data.classGrade is string && data.classGrade.size() >= 1 && data.classGrade.size() <= 40
         && data.schoolName is string && data.schoolName.size() <= 120
-        && data.preferredLanguage is string && data.preferredLanguage in ['english', 'kannada', 'bengali']
+        && data.preferredLanguage is string && data.preferredLanguage in ['english', 'hindi', 'telugu', 'kannada', 'bengali']
         && data.role is string && data.role == 'user'
         && data.createdAt is timestamp
         && data.updatedAt is timestamp

@@ -585,7 +585,9 @@ const RegistrationFormFields: React.FC<RegistrationFormFieldsProps> = ({
             }
             className="w-full min-h-[44px] px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 cursor-pointer"
           >
-            <option value="english">English</option>
+            <option value="english">English (Default)</option>
+            <option value="hindi">Hindi (हिन्दी)</option>
+            <option value="telugu">Telugu (తెలుగు)</option>
             <option value="kannada">Kannada (ಕನ್ನಡ)</option>
             <option value="bengali">Bengali (বাংলা)</option>
           </select>

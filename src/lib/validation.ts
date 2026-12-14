@@ -25,7 +25,13 @@ export const BLUEPRINT_LIMITS = {
 } as const;
 
 const VALID_USER_TYPES: UserType[] = ['student', 'teacher', 'parent'];
-const VALID_LANGS: TranslationLang[] = ['english', 'kannada', 'bengali'];
+const VALID_LANGS: TranslationLang[] = [
+  'english',
+  'hindi',
+  'telugu',
+  'kannada',
+  'bengali',
+];
 const VALID_CATEGORIES: FeedbackCategory[] = [
   'correction',
   'translation',

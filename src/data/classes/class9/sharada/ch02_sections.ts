@@ -19,6 +19,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'In Indian treatises on Dharma, there are numerous maxims that expound the true essence of human life. Among them, one famous aphoristic statement is in Kautilya’s Arthashastra —',
+          hindi:
+            'भारतीय धर्मशास्त्रों में अनेक सूक्तियाँ विद्यमान हैं, जो मानव-जीवन के यथार्थ तत्त्व का प्रतिपादन करती हैं। उनमें से एक प्रसिद्ध सूत्ररूप वाक्य कौटिल्य के अर्थशास्त्र में है —',
+          telugu:
+            'భారతీయ ధర్మశాస్త్రాలలో మానవజీవనపు యథార్థ తత్త్వాన్ని ప్రతిపాదించే అనేక సూక్తులు ఉన్నాయి. వాటిలో ఒక ప్రసిద్ధ సూత్రరూప వాక్యం కౌటిల్యుని అర్థశాస్త్రంలో ఉంది —',
           kannada:
             'ಭಾರತೀಯ ಧರ್ಮಶಾಸ್ತ್ರಗಳಲ್ಲಿ ಅನೇಕ ಸೂಕ್ತಿಗಳಿವೆ, ಅವು ಮಾನವಜೀವನದ ಯಥಾರ್ಥ ತತ್ತ್ವವನ್ನು ಪ್ರತಿಪಾದಿಸುತ್ತವೆ. ಅವುಗಳಲ್ಲಿ ಒಂದು ಪ್ರಸಿದ್ಧ ಸೂತ್ರರೂಪದ ವಾಕ್ಯವು ಕೌಟಿಲ್ಯನ ಅರ್ಥಶಾಸ್ತ್ರದಲ್ಲಿದೆ —',
           bengali:
@@ -161,6 +165,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             '“The root of happiness is Dharma (righteousness), and the root of Dharma is Artha (wealth/resources).”',
+          hindi:
+            '“सुख का मूल धर्म है, और धर्म का मूल अर्थ (धन) है।”',
+          telugu:
+            '“సుఖానికి మూలం ధర్మం, ధర్మానికి మూలం అర్థం (సంపద).”',
           kannada:
             '“ಸುಖದ ಮೂಲವು ಧರ್ಮವಾಗಿದೆ, ಧರ್ಮದ ಮೂಲವು ಅರ್ಥ (ಸಂಪತ್ತು) ಆಗಿದೆ.”',
           bengali:
@@ -220,6 +228,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'Its purport is that the basis of true happiness is Dharma, and the basis of observing Dharma is Artha. Artha means wealth, which is the primary means of every kind of livelihood and transaction.',
+          hindi:
+            'इसका आशय है कि वास्तविक सुख का आधार धर्म है, और धर्मपालन का आधार अर्थ है। अर्थ अर्थात् धन, जो हर प्रकार के आजीविका-व्यवहार का प्रमुख साधन है।',
+          telugu:
+            'దీని ఆశయం ఏమిటంటే నిజమైన సుఖానికి ఆధారం ధర్మం, ధర్మపాలనకు ఆధారం అర్థం. అర్థం అంటే ధనం — అది అన్ని రకాల జీవనోపాధి మరియు వ్యవహారాలకు ప్రధాన సాధనం.',
           kannada:
             'ಇದರ ಆಶಯವೆಂದರೆ ವಾಸ್ತವಿಕ ಸುಖದ ಆಧಾರವು ಧರ್ಮವಾಗಿದ್ದು, ಧರ್ಮಪಾಲನೆಯ ಆಧಾರವು ಅರ್ಥವಾಗಿದೆ. ಅರ್ಥ ಎಂದರೆ ಧನ, ಅದು ಎಲ್ಲಾ ಬಗೆಯ ಜೀವನೋಪಾಯ ಮತ್ತು ವ್ಯವಹಾರಗಳ ಪ್ರಮುಖ ಸಾಧನವಾಗಿದೆ.',
           bengali:
@@ -296,6 +308,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'In life, the mutual relationship among these three—Dharma, Artha, and Sukha—is unbroken. A person who earns wealth justly becomes capable of upholding Dharma, and by upholding Dharma attains lasting happiness.',
+          hindi:
+            'जीवन में धर्म, अर्थ और सुख—इन तीनों का परस्पर सम्बन्ध अटूट है। जो व्यक्ति न्यायपूर्वक अर्थोपार्जन करता है, वह धर्म का पालन करने में समर्थ होता है और धर्मपालन से दीर्घकालिक सुख प्राप्त करता है।',
+          telugu:
+            'జీవితంలో ధర్మం, అర్థం, సుఖం అనే ఈ మూడింటి పరస్పర సంబంధం విడదీయరానిది. ఏ వ్యక్తి న్యాయంగా ధనార్జన చేస్తాడో, అతడు ధర్మాన్ని పాటించడానికి సమర్థుడవుతాడు మరియు ధర్మపాలన ద్వారా దీర్ఘకాలిక సుఖాన్ని పొందుతాడు.',
           kannada:
             'ಜೀವನದಲ್ಲಿ ಧರ್ಮ, ಅರ್ಥ ಮತ್ತು ಸುಖ ಎಂಬ ಈ ಮೂರರ ಪರಸ್ಪರ ಸಂಬಂಧವು ಅವಿಚ್ಛಿನ್ನವಾಗಿದೆ. ಯಾವ ವ್ಯಕ್ತಿಯು ನ್ಯಾಯಯುತವಾಗಿ ಧನವನ್ನು ಸಂಪಾದಿಸುತ್ತಾನೋ, ಅವನು ಧರ್ಮಪಾಲನೆ ಮಾಡಲು ಸಮರ್ಥನಾಗುತ್ತಾನೆ ಮತ್ತು ಧರ್ಮಪಾಲನೆಯಿಂದ ದೀರ್ಘಕಾಲಿಕ ಸುಖವನ್ನು ಪಡೆಯುತ್ತಾನೆ.',
           bengali:
@@ -392,6 +408,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'In ordinary life, money is necessary to fulfill basic needs such as food, clothing, shelter, education, and healthcare. Due to lack of sufficient wealth, performing one’s duties becomes difficult; works such as health, education, service, and charity get hindered, and daily life becomes imbalanced.',
+          hindi:
+            'सामान्य जीवन में अन्न, वस्त्र, आवास, शिक्षा, स्वास्थ्य-सेवा आदि मूलभूत आवश्यकताओं की पूर्ति के लिए धन आवश्यक है। पर्याप्त धन के अभाव में स्वकर्तव्य का पालन कठिन हो जाता है; स्वास्थ्य, शिक्षा, सेवा, दान आदि कार्य बाधित हो जाते हैं तथा दैनन्दिन जीवन असन्तुलित हो जाता है।',
+          telugu:
+            'సామాన్య జీవితంలో అన్నం, వస్త్రం, నివాసం, విద్య, ఆరోగ్యసేవ మొదలైన మౌలిక అవసరాలను తీర్చడానికి ధనం అవసరం. తగినంత ధనం లేకపోవడం వల్ల స్వధర్మపాలన కష్టమవుతుంది; ఆరోగ్యం, విద్య, సేవ, దానం వంటి పనులు ఆటంకాలకు గురవుతాయి మరియు దైనందిన జీవితం అసమతుల్యమవుతుంది.',
           kannada:
             'ಸಾಮಾನ್ಯ ಜೀವನದಲ್ಲಿ ಅನ್ನ, ವಸ್ತ್ರ, ವಸತಿ, ಶಿಕ್ಷಣ, ಆರೋಗ್ಯಸೇವೆ ಮೊದಲಾದ ಮೂಲಭೂತ ಅವಶ್ಯಕತೆಗಳ ಪೂರೈಕೆಗಾಗಿ ಹಣವು ಅವಶ್ಯಕವಾಗಿದೆ. ಸಾಕಷ್ಟು ಧನದ ಅಭಾವದಿಂದ ಸ್ವಕರ್ತವ್ಯಪಾಲನೆ ಕಠಿಣವಾಗುತ್ತದೆ; ಆರೋಗ್ಯ, ಶಿಕ್ಷಣ, ಸೇವೆ, ದಾನ ಮೊದಲಾದ ಕಾರ್ಯಗಳು ಬಾಧಿತವಾಗುತ್ತವೆ ಮತ್ತು ದೈನಂದಿನ ಜೀವನವು ಅಸಮತೋಲನಗೊಳ್ಳುತ್ತದೆ.',
           bengali:
@@ -459,6 +479,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'Therefore, in Dharmashastra, among the four goals of human life—Dharma, Artha, Kama, and Moksha—Artha is counted as a principal pillar. It is stated in the Garuda Purana: “Rising in the Brahma Muhurta (early dawn), one should contemplate Dharma and Artha.” That is, at the beginning of the day, reflecting on Dharma and Artha is essential.',
+          hindi:
+            'अतः धर्मशास्त्र में धर्म, अर्थ, काम, मोक्ष—इन चतुर्वर्गों में अर्थ को एक प्रमुख स्तम्भ माना गया है। गरुडपुराण में कहा गया है — “ब्रह्ममुहूर्त में उठकर धर्म और अर्थ का चिन्तन करना चाहिए।” अर्थात् दिन के आरम्भ में धर्म और अर्थ का चिन्तन आवश्यक है।',
+          telugu:
+            'అందుకే ధర్మశాస్త్రంలో ధర్మం, అర్థం, కామం, మోక్షం అనే చతుర్వర్గాలలో అర్థాన్ని ఒక ప్రధాన స్తంభంగా పరిగణిస్తారు. గరుడపురాణంలో ఇలా చెప్పబడింది — “బ్రాహ్మముహూర్తంలో లేచి ధర్మాన్ని, అర్థాన్ని చింతించాలి.” అనగా దినారంభంలో ధర్మార్థాల చింతన అవసరం.',
           kannada:
             'ಆದ್ದರಿಂದ ಧರ್ಮಶಾಸ್ತ್ರದಲ್ಲಿ ಧರ್ಮ, ಅರ್ಥ, ಕಾಮ, ಮೋಕ್ಷ ಎಂಬ ಚತುರ್ವರ್ಗಗಳಲ್ಲಿ ಅರ್ಥವು ಪ್ರಮುಖ ಸ್ತಂಭವೆಂದು ಪರಿಗಣಿಸಲ್ಪಟ್ಟಿದೆ. ಗರುಡಪುರಾಣದಲ್ಲಿ ಹೀಗೆ ಹೇಳಲಾಗಿದೆ — “ಬ್ರಾಹ್ಮ ಮುಹೂರ್ತದಲ್ಲಿ ಎದ್ದು ಧರ್ಮ ಮತ್ತು ಅರ್ಥಗಳನ್ನು ಚಿಂತಿಸಬೇಕು.” ಅಂದರೆ ದಿನದ ಆರಂಭದಲ್ಲಿ ಧರ್ಮ ಮತ್ತು ಅರ್ಥಗಳ ಚಿಂತನೆ ಅವಶ್ಯಕವಾಗಿದೆ.',
           bengali:
@@ -545,6 +569,8 @@ export const ch02Sections: ChapterSection[] = [
         padaccheda: 'स्वस्थः | आर्थिकव्यवहारः | त्रिविधः | भवति |',
         translations: {
           english: 'Healthy financial conduct is threefold —',
+          hindi: 'स्वस्थ आर्थिक व्यवहार तीन प्रकार का होता है —',
+          telugu: 'ఆరోగ్యకరమైన ఆర్థిక వ్యవహారం మూడు విధాలుగా ఉంటుంది —',
           kannada: 'ಆರೋಗ್ಯಕರ ಆರ್ಥಿಕ ವ್ಯವಹಾರವು ಮೂರು ವಿಧವಾಗಿದೆ —',
           bengali: 'সুস্থ আর্থিক ব্যবহার তিন প্রকারের হয় —',
         },
@@ -594,6 +620,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             '1. Righteous Earning of Wealth — Wealth should be earned only by the noble path. It is said by Sage Manu —',
+          hindi:
+            '१. न्यायपूर्ण अर्थोपार्जन — सन्मार्ग से ही धनार्जन करना चाहिए। भगवान् मनु ने कहा है —',
+          telugu:
+            '౧. న్యాయమైన ధనార్జన — సన్మార్గంతోనే ధనాన్ని ఆర్జించాలి. భగవాన్ మనువు ఇలా అన్నారు —',
           kannada:
             '೧. ನ್ಯಾಯಪೂರ್ಣ ಅರ್ಥಸಂಪಾದನೆ — ಸನ್ಮಾರ್ಗದಿಂದಲೇ ಧನವನ್ನು ಗಳಿಸಬೇಕು ಎಂದು. ಭಗವಾನ್ ಮನುವಿನಿಂದ ಹೀಗೆ ಹೇಳಲ್ಪಟ್ಟಿದೆ —',
           bengali:
@@ -661,6 +691,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'Among all forms of purity, purity in wealth (honest financial conduct) is declared supreme. One who is pure in monetary matters is truly pure—not one who merely cleanses oneself with earth and water.',
+          hindi:
+            'सभी प्रकार की शुचिता में अर्थ-शुचिता (धन सम्बन्धी पवित्रता) को परम श्रेष्ठ माना गया है। जो धन के व्यवहार में शुद्ध है वही वास्तव में पवित्र है, न कि केवल मिट्टी और जल से शुद्ध होने वाला।',
+          telugu:
+            'అన్ని రకాల శుచిత్వాలలో అర్థశుచిత్వం (ధన విషయంలో నిజాయితీ) సర్వోత్తమమైనదిగా చెప్పబడింది. ఎవరు ధన వ్యవహారంలో పవిత్రులో వారే నిజంగా శుచి; కేవలం మట్టి-నీటితో శుభ్రమైనవారు కాదు.',
           kannada:
             'ಎಲ್ಲಾ ಬಗೆಯ ಶುಚಿತ್ವಗಳಲ್ಲಿ ಅರ್ಥಶುಚಿತ್ವವು (ಧನದ ವಿಷಯದಲ್ಲಿ ಶುದ್ಧತೆ) ಶ್ರೇಷ್ಠವೆಂದು ಸ್ಮರಿಸಲ್ಪಟ್ಟಿದೆ. ಯಾರು ಧನದ ವಿಷಯದಲ್ಲಿ ಶುದ್ಧನೋ ಅವನೇ ನಿಜವಾಗಿ ಶುದ್ಧನು; ಕೇವಲ ಮಣ್ಣು-ನೀರಿನಿಂದ ಶುದ್ಧನಾದವನಲ್ಲ.',
           bengali:
@@ -763,6 +797,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'Its purport is that unethical financial behavior must never be practiced. Keeping constantly in mind the Upanishadic maxim “Do not covet anyone’s wealth,” one should earn wealth through one’s own skill and learning.',
+          hindi:
+            'इसका आशय है कि अनैतिक आर्थिक व्यवहार कभी नहीं करना चाहिए। “किसी के धन का लालच न करो”—उपनिषद् के इस वाक्य को निरन्तर मन में रखकर अपने कौशल और विद्या से धन का उपार्जन करना चाहिए।',
+          telugu:
+            'దీని ఉద్దేశ్యం ఏమిటంటే అనైతిక ఆర్థిక వ్యవహారాన్ని ఎన్నడూ చేయకూడదు. “ఎవరి ధనాన్నీ ఆశించకు” అనే ఉపనిషత్తు వాక్యాన్ని నిరంతరం మనస్సులో నిలుపుకొని, స్వంత నైపుణ్యంతోనూ విద్యతోనూ ధనాన్ని సంపాదించాలి.',
           kannada:
             'ಇದರ ಅರ್ಥವೇನೆಂದರೆ ಅನೈತಿಕ ಆರ್ಥಿಕ ವ್ಯವಹಾರವನ್ನು ಎಂದಿಗೂ ಮಾಡಬಾರದು. “ಯಾರ ಧನವನ್ನೂ ಆಶಿಸಬೇಡ” ಎಂಬ ಉಪನಿಷತ್ತಿನ ವಾಕ್ಯವನ್ನು ಸದಾ ಮನಸ್ಸಿನಲ್ಲಿಟ್ಟುಕೊಂಡು, ಸ್ವಂತ ಕೌಶಲದಿಂದ ಮತ್ತು ವಿದ್ಯೆಯಿಂದ ಧನವನ್ನು ಸಂಪಾದಿಸಬೇಕು.',
           bengali:
@@ -851,6 +889,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             '2. Appropriate Expenditure — Spending should be done according to need. Expenditure that yields health benefits, acquisition of knowledge, or self-protection must certainly be made. Ostentatious, showy spending or spending on luxury and addictions is wasteful expenditure. Wasteful spending should be avoided; therefore, a record of every expense should be maintained, and at the end they should be reviewed.',
+          hindi:
+            '२. औचित्यपूर्ण व्यय — आवश्यकता के अनुसार व्यय करना चाहिए। जिस व्यय से स्वास्थ्यलाभ, विद्यार्जन या आत्मरक्षा हो, वह व्यय अवश्य करना चाहिए। आडम्बरपूर्ण, दिखावटी व्यय अथवा विलास-व्यसन के लिए किया गया व्यय अपव्यय होता है। अपव्यय वर्जनीय है; अतः प्रत्येक व्यय का लेखा रखना चाहिए और अन्त में उनका परिशीलन (समीक्षा) करना चाहिए।',
+          telugu:
+            '౨. ఔచిత్యపూర్ణ వ్యయం — అవసరానికి అనుగుణంగా ఖర్చు చేయాలి. ఏ ఖర్చు వలన ఆరోగ్యలాభం, విద్యార్జన లేదా ఆత్మరక్షణ కలుగుతాయో, ఆ ఖర్చు తప్పక చేయాలి. ఆడంబరమైన, ప్రదర్శన కోసం లేదా విలాస-వ్యసనాల కోసం చేసే ఖర్చు అపవ్యయమవుతుంది. అపవ్యయాన్ని విడిచిపెట్టాలి; కనుక ప్రతి ఖర్చుకూ లెక్క రాయాలి మరియు చివరలో వాటిని సమీక్షించాలి.',
           kannada:
             '೨. ಔಚಿತ್ಯಪೂರ್ಣ ವ್ಯಯ — ಅವಶ್ಯಕತೆಗೆ ಅನುಗುಣವಾಗಿ ಖರ್ಚು ಮಾಡಬೇಕು. ಯಾವ ಖರ್ಚಿನಿಂದ ಆರೋಗ್ಯಲಾಭ, ವಿದ್ಯಾರ್ಜನೆ ಅಥವಾ ಆತ್ಮರಕ್ಷಣೆ ಆಗುತ್ತದೆಯೋ, ಆ ಖರ್ಚನ್ನು ಖಂಡಿತ ಮಾಡಬೇಕು. ಆಡಂಬರದ, ಪ್ರದರ್ಶನಕ್ಕಾಗಿ ಅಥವಾ ವಿಲಾಸ-ವ್ಯಸನಗಳಿಗಾಗಿ ಮಾಡುವ ಖರ್ಚು ಅಪವ್ಯಯವಾಗುತ್ತದೆ. ಅಪವ್ಯಯವನ್ನು ತ್ಯಜಿಸಬೇಕು; ಆದ್ದರಿಂದ ಪ್ರತಿಯೊಂದು ಖರ್ಚಿನ ಲೆಕ್ಕವನ್ನು ಇಡಬೇಕು ಮತ್ತು ಕೊನೆಯಲ್ಲಿ ಅವುಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು.',
           bengali:
@@ -938,6 +980,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             '3. Saving with Foresight for the Future — Some portion of earned wealth should be saved for future security. By the habit of saving, a person becomes self-reliant. Self-reliance is the root of self-respect. Even in times of crisis, a self-respecting person does not depend on financial help from others.',
+          hindi:
+            '३. भविष्य की दृष्टि से सञ्चय — अर्जित धन का कुछ भाग भविष्य की सुरक्षा के लिए संचित करना चाहिए। बचत के अभ्यास से व्यक्ति स्वावलम्बी बनता है। स्वावलम्बन स्वाभिमान का मूल है। संकटकाल में भी स्वाभिमानी व्यक्ति दूसरे की आर्थिक सहायता की अपेक्षा नहीं करता।',
+          telugu:
+            '౩. భవిష్యద్దృష్టితో పొదుపు — సంపాదించిన ధనంలో కొంత భాగాన్ని భవిష్యత్తు భద్రత కోసం పొదుపు చేయాలి. పొదుపు అలవాటు వలన మనిషి స్వయంసమృద్ధుడు (స్వావలంబి) అవుతాడు. స్వావలంబన ఆత్మాభిమానానికి మూలం. సంకట సమయంలోనూ ఆత్మాభిమానం కల వ్యక్తి ఇతరుల ఆర్థిక సహాయాన్ని ఆశించడు.',
           kannada:
             '೩. ಭವಿಷ್ಯದೃಷ್ಟಿಯಿಂದ ಸಂಚಯ (ಉಳಿತಾಯ) — ಸಂಪಾದಿಸಿದ ಧನದ ಸ್ವಲ್ಪ ಭಾಗವನ್ನು ಭವಿಷ್ಯದ ಸುರಕ್ಷತೆಗಾಗಿ ಉಳಿಸಬೇಕು. ಉಳಿತಾಯದ ಅಭ್ಯಾಸದಿಂದ ವ್ಯಕ್ತಿಯು ಸ್ವಾವಲಂಬಿಯಾಗುತ್ತಾನೆ. ಸ್ವಾವಲಂಬನೆಯು ಸ್ವಾಭಿಮಾನದ ಮೂಲವಾಗಿದೆ. ಸಂಕಟದ ಕಾಲದಲ್ಲಿಯೂ ಸ್ವಾಭಿಮಾನಿ ವ್ಯಕ್ತಿಯು ಇತರರ ಆರ್ಥಿಕ ಸಹಾಯವನ್ನು ನಿರೀಕ್ಷಿಸುವುದಿಲ್ಲ.',
           bengali:
@@ -1019,6 +1065,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'Many times, students waste the hard-earned money of their parents on trivial reasons.',
+          hindi:
+            'अनेक बार विद्यार्थी माता-पिता द्वारा कष्ट से कमाए गए धन का तुच्छ कारणों से अपव्यय करते हैं।',
+          telugu:
+            'అనేకసార్లు విద్యార్థులు తల్లిదండ్రులు కష్టపడి సంపాదించిన డబ్బును తుచ్ఛమైన కారణాలతో వృథా చేస్తుంటారు.',
           kannada:
             'ಅನೇಕ ಸಾರಿ ವಿದ್ಯಾರ್ಥಿಗಳು ತಂದೆ-ತಾಯಿಗಳು ಕಷ್ಟಪಟ್ಟು ಸಂಪಾದಿಸಿದ ಹಣವನ್ನು ಕ್ಷುಲ್ಲಕ ಕಾರಣಗಳಿಗಾಗಿ ಅಪವ್ಯಯ ಮಾಡುತ್ತಾರೆ.',
           bengali:
@@ -1098,6 +1148,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'To satisfy cravings of the palate—fast food, soft drinks, packaged food, as well as consuming addictive substances, flashy attire, and luxurious conduct—these are areas where abundant wasteful expenditure occurs.',
+          hindi:
+            'जिह्वा के स्वाद की लालसा पूरी करने के लिए फास्ट फूड, शीतल पेय, डिब्बाबन्द भोजन, तथा व्यसनकारी पदार्थों का सेवन, दिखावटी परिधान और विलासितापूर्ण आचरण—इन सब में अत्यधिक अपव्यय होता है।',
+          telugu:
+            'నాలుక రుచి కోసం ఫాస్ట్ ఫుడ్, కూల్ డ్రింక్స్, ప్యాక్ చేసిన ఆహారం, అలాగే వ్యసన పదార్థాల సేవనం, ఆడంబర వస్త్రధారణ మరియు విలాసవంతమైన ప్రవర్తన మొదలైన వాటిలో విపరీతమైన అపవ్యయం జరుగుతుంది.',
           kannada:
             'ನಾಲಿಗೆಯ ಆಸೆಯನ್ನು ಪೂರೈಸಲು ಫಾಸ್ಟ್ ಫುಡ್, ತಂಪು ಪಾನೀಯಗಳು, ಪ್ಯಾಕ್ ಮಾಡಿದ ಆಹಾರ, ಹಾಗೆಯೇ ವ್ಯಸನಕಾರಿ ಪದಾರ್ಥಗಳ ಸೇವನೆ, ಪ್ರದರ್ಶನಕಾರಿ ಉಡುಗೆ ಮತ್ತು ವಿಲಾಸಿ ಆಚರಣೆ ಮುಂತಾದವುಗಳಲ್ಲಿ ಅಪಾರ ಅಪವ್ಯಯವಾಗುತ್ತದೆ.',
           bengali:
@@ -1177,6 +1231,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'By these habits, not only is there loss of money, but also loss of health. Because of loss of health, monetary expenditure increases further.',
+          hindi:
+            'इनसे केवल धन की हानि ही नहीं होती, बल्कि स्वास्थ्य की भी हानि होती है। स्वास्थ्य-हानि के कारण फिर से धन-व्यय बढ़ जाता है।',
+          telugu:
+            'వీటి వల్ల కేవలం ధననష్టమే కాదు, ఆరోగ్యనష్టం కూడా కలుగుతుంది. ఆరోగ్యనష్టం కారణంగా మళ్లీ డబ్బు ఖర్చు పెరుగుతుంది.',
           kannada:
             'ಇವುಗಳಿಂದ ಕೇವಲ ಧನಹಾನಿ ಮಾತ್ರವಲ್ಲ, ಆರೋಗ್ಯಹಾನಿಯೂ ಉಂಟಾಗುತ್ತದೆ. ಆರೋಗ್ಯಹಾನಿಯ ಕಾರಣದಿಂದ ಪುನಃ ಹಣದ ಖರ್ಚು ಹೆಚ್ಚಾಗುತ್ತದೆ.',
           bengali:
@@ -1258,6 +1316,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'It is said in Chanakya Niti: By the falling of drops of water, a pot gets filled gradually. The very same process applies to all branches of knowledge, to Dharma, and to wealth.',
+          hindi:
+            'चाणक्यनीति में कहा गया है — जल की बूँद-बूँद गिरने से घड़ा क्रमशः भर जाता है। यही क्रम सभी विद्याओं, धर्म और धन के संचय में भी लागू होता है।',
+          telugu:
+            'చాణక్యనీతిలో ఇలా చెప్పబడింది — నీటి చుక్కలు పడటం వలన కుండ క్రమంగా నిండుతుంది. అదే క్రమం సకల విద్యలకూ, ధర్మానికీ, ధనానికీ వర్తిస్తుంది.',
           kannada:
             'ಚಾಣಕ್ಯನೀತಿಯಲ್ಲಿ ಹೀಗೆ ಹೇಳಲಾಗಿದೆ — ನೀರಿನ ಹನಿಗಳ ಬೀಳುವಿಕೆಯಿಂದ ಕ್ರಮೇಣ ಕೊಡವು ತುಂಬುತ್ತದೆ. ಅದೇ ಕ್ರಮವು ಎಲ್ಲ ವಿದ್ಯೆಗಳಿಗೂ, ಧರ್ಮಕ್ಕೂ ಮತ್ತು ಧನಕ್ಕೂ ಅನ್ವಯಿಸುತ್ತದೆ.',
           bengali:
@@ -1329,6 +1391,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'Even small savings grow over the course of time into substantial wealth. If students save even a little money every day and invest it properly, their future can become secure.',
+          hindi:
+            'छोटी-छोटी बचत भी समय बीतने पर बड़ी सम्पत्ति के रूप में बढ़ जाती है। यदि विद्यार्थी प्रतिदिन थोड़े धन का भी सञ्चय करें और उसका उचित निवेश करें, तो उनका भविष्य सुरक्षित हो सकता है।',
+          telugu:
+            'చిన్న చిన్న పొదుపులు కూడా కాలక్రమేణా పెద్ద సంపదగా వృద్ధి చెందుతాయి. విద్యార్థులు ప్రతిరోజూ కొద్దిపాటి డబ్బునైనా పొదుపు చేసి, దానిని సరిగ్గా పెట్టుబడి పెడితే, వారి భవిష్యత్తు సురక్షితంగా ఉంటుంది.',
           kannada:
             'ಸಣ್ಣ ಸಣ್ಣ ಉಳಿತಾಯವೂ ಕಾಲಾಂತರದಲ್ಲಿ ಮಹಾ ಸಂಪತ್ತಿನ ರೂಪದಲ್ಲಿ ಬೆಳೆಯುತ್ತದೆ. ವಿದ್ಯಾರ್ಥಿಗಳು ಪ್ರತಿದಿನ ಅಲ್ಪ ಹಣವನ್ನಾದರೂ ಉಳಿತಾಯ ಮಾಡಿ, ಅದನ್ನು ಯೋಗ್ಯವಾಗಿ ಹೂಡಿಕೆ ಮಾಡಿದರೆ ಅವರ ಭವಿಷ್ಯ ಸುರಕ್ಷಿತವಾಗುತ್ತದೆ.',
           bengali:
@@ -1401,6 +1467,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'In India, there are many avenues for saving money and safe investment. Prominent among them are Pradhan Mantri Jan Dhan Yojana, Sukanya Samriddhi Yojana, Public Provident Fund (PPF), Senior Citizens’ Savings Scheme (SCSS), Kisan Vikas Patra (KVP), National Savings Certificate (NSC), National Pension System (NPS), Fixed Deposit (FD), and Recurring Deposit (RD).',
+          hindi:
+            'भारतदेश में धन-सञ्चय और सुरक्षित निवेश के लिए अनेक मार्ग हैं। उनमें प्रधानमन्त्री जन-धन योजना, सुकन्या समृद्धि योजना, सार्वजनिक भविष्य निधि (PPF), वरिष्ठ नागरिक बचत योजना (SCSS), किसान विकास पत्र (KVP), राष्ट्रीय बचत प्रमाणपत्र (NSC), राष्ट्रीय पेंशन प्रणाली (NPS), सावधि जमा (FD) और आवर्ती जमा (RD) आदि प्रमुख हैं।',
+          telugu:
+            'భారతదేశంలో ధన పొదుపుకు మరియు సురక్షిత పెట్టుబడికి అనేక మార్గాలు ఉన్నాయి. వాటిలో ప్రధానమంత్రి జన్‌ధన్ యోజన, సుకన్య సమృద్ధి యోజన, పబ్లిక్ ప్రావిడెంట్ ఫండ్ (PPF), సీనియర్ సిటిజన్స్ సేవింగ్స్ స్కీమ్ (SCSS), కిసాన్ వికాస్ పత్ర (KVP), నేషనల్ సేవింగ్స్ సర్టిఫికేట్ (NSC), నేషనల్ పెన్షన్ సిస్టమ్ (NPS), ఫిక్స్‌డ్ డిపాజిట్ (FD) మరియు రికరింగ్ డిపాజిట్ (RD) మొదలైనవి ప్రధానమైనవి.',
           kannada:
             'ಭಾರತದೇಶದಲ್ಲಿ ಧನಸಂಚಯ ಮತ್ತು ಸುರಕ್ಷಿತ ಹೂಡಿಕೆಗಾಗಿ ಹಲವು ವಿಧದ ಮಾರ್ಗಗಳಿವೆ. ಅವುಗಳಲ್ಲಿ ಪ್ರಧಾನಮಂತ್ರಿ ಜನಧನ ಯೋಜನೆ, ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ ಯೋಜನೆ, ಸಾರ್ವಜನಿಕ ಭವಿಷ್ಯ ನಿಧಿ (PPF), ಹಿರಿಯ ನಾಗರಿಕರ ಉಳಿತಾಯ ಯೋಜನೆ (SCSS), ಕಿಸಾನ್ ವಿಕಾಸ್ ಪತ್ರ (KVP), ರಾಷ್ಟ್ರೀಯ ಉಳಿತಾಯ ಪ್ರಮಾಣಪತ್ರ (NSC), ರಾಷ್ಟ್ರೀಯ ಪಿಂಚಣಿ ಯೋಜನೆ (NPS), ನಿಶ್ಚಿತ ಠೇವಣಿ (FD) ಮತ್ತು ಆವರ್ತಿ ಠೇವಣಿ (RD) ಮುಂತಾದವು ಪ್ರಮುಖವಾಗಿವೆ.',
           bengali:
@@ -1472,6 +1542,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'To obtain information about these government schemes and avail their benefits, one should visit nearby banks or post offices and ask the concerned officials. In these schemes, not only is hard-earned money kept safe, but with compound interest that money also grows continuously.',
+          hindi:
+            'इन सरकारी योजनाओं के विषय में जानकारी पाने और लाभ लेने के लिए निकटवर्ती बैंक या डाकघर जाना चाहिए तथा सम्बन्धित अधिकारियों से पूछना चाहिए। इन योजनाओं में न केवल कष्ट से कमाए गए धन की सुरक्षा होती है, अपितु चक्रवृद्धि ब्याज के साथ वह धन निरन्तर बढ़ता रहता है।',
+          telugu:
+            'ఈ ప్రభుత్వ పథకాల గురించి సమాచారం తెలుసుకోవడానికి మరియు ప్రయోజనం పొందడానికి సమీపంలోని బ్యాంకులు లేదా తపాలా కార్యాలయాలకు వెళ్లి సంబంధిత అధికారులను అడగాలి. ఈ పథకాలలో కష్టపడి సంపాదించిన ధనానికి భద్రత మాత్రమే కాకుండా, చక్రవడ్డీతో ఆ ధనం నిరంతరం పెరుగుతుంది.',
           kannada:
             'ಈ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಬಗ್ಗೆ ಮಾಹಿತಿ ಪಡೆಯಲು ಮತ್ತು ಲಾಭ ಹೊಂದಲು ಸಮೀಪದ ಬ್ಯಾಂಕುಗಳಿಗೆ ಅಥವಾ ಅಂಚೆ ಕಚೇರಿಗಳಿಗೆ ಹೋಗಬೇಕು ಹಾಗೂ ಸಂಬಂಧಪಟ್ಟ ಅಧಿಕಾರಿಗಳನ್ನು ಕೇಳಬೇಕು. ಈ ಯೋಜನೆಗಳಲ್ಲಿ ಕಷ್ಟಪಟ್ಟು ಗಳಿಸಿದ ಹಣಕ್ಕೆ ಸುರಕ್ಷತೆ ಮಾತ್ರವಲ್ಲದೆ, ಚಕ್ರಬಡ್ಡಿಯೊಂದಿಗೆ ಆ ಹಣವು ನಿರಂತರವಾಗಿ ಬೆಳೆಯುತ್ತಿರುತ್ತದೆ.',
           bengali:
@@ -1568,6 +1642,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'Due to the allure of this materialistic age, wasteful expenditure among youth increases, because of which our economic condition becomes distressed. However, financial awareness lifts us out of scarcity and leads us toward economic prosperity.',
+          hindi:
+            'भौतिकतावादी युग के आकर्षण से युवाओं का अपव्यय अधिक हो जाता है, जिसके कारण हमारी आर्थिक स्थिति संकटग्रस्त हो जाती है। किन्तु अर्थ-विषयक जागरूकता हमें अभाव से ऊपर उठाकर आर्थिक सम्पन्नता की ओर ले जाती है।',
+          telugu:
+            'భౌతికవాద యుగపు ఆకర్షణ వలన యువకులలో అపవ్యయం ఎక్కువవుతుంది, దాని కారణంగా మన ఆర్థిక పరిస్థితి సంకటంలో పడుతుంది. కానీ ఆర్థిక విషయాల పట్ల అవగాహన మనల్ని లేమి నుండి పైకి లేపి ఆర్థిక సంపన్నత వైపు నడిపిస్తుంది.',
           kannada:
             'ಭೌತಿಕತಾವಾದಿ ಯುಗದ ಆಕರ್ಷಣೆಯಿಂದ ಯುವಕರಲ್ಲಿ ಅಪವ್ಯಯ ಹೆಚ್ಚಾಗುತ್ತದೆ, ಆ ಕಾರಣದಿಂದ ನಮ್ಮ ಆರ್ಥಿಕ ಸ್ಥಿತಿ ಸಂಕಷ್ಟಕ್ಕೆ ಒಳಗಾಗುತ್ತದೆ. ಆದರೆ ಆರ್ಥಿಕ ವಿಷಯದ ಜಾಗೃತಿಯು ನಮ್ಮನ್ನು ಅಭಾವದಿಂದ ಮೇಲಕ್ಕೆತ್ತಿ ಆರ್ಥಿಕ ಸಂಪನ್ನತೆಯತ್ತ ಕೊಂಡೊಯ್ಯುತ್ತದೆ.',
           bengali:
@@ -1635,6 +1713,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'Therefore, the aim of intelligent students should be: proper earning of wealth, restraint in spending, building an emergency fund, and long-term investment. Whoever follows these with discipline is truly able to establish a balance between wealth and Dharma.',
+          hindi:
+            'अतः बुद्धिमान विद्यार्थियों का ध्येय होना चाहिए — धन का उचित उपार्जन, व्यय की मर्यादा, आपातकालीन निधि का सञ्चय, तथा दीर्घकालीन निवेश। जो इनका अनुशासन के साथ पालन करता है, वही वास्तव में धन और धर्म का सन्तुलन स्थापित करने में समर्थ होता है।',
+          telugu:
+            'అందువల్ల తెలివైన విద్యార్థుల ధ్యేయం ఇలా ఉండాలి — ధనాన్ని సరిగ్గా ఆర్జించడం, ఖర్చులో నియంత్రణ, అత్యవసర నిధిని పొదుపు చేయడం మరియు దీర్ఘకాలిక పెట్టుబడి పెట్టడం. ఎవరైతే వీటిని క్రమశిక్షణతో పాటిస్తారో, వారే నిజంగా ధనానికీ ధర్మానికీ మధ్య సమతుల్యతను స్థాపించగలరు.',
           kannada:
             'ಆದ್ದರಿಂದ ಬುದ್ಧಿವಂತ ವಿದ್ಯಾರ್ಥಿಗಳ ಧ್ಯೇಯವು ಹೀಗಿರಬೇಕು — ಧನದ ಯೋಗ್ಯ ಸಂಪಾದನೆ, ಖರ್ಚಿನ ಮಿತಿ, ತುರ್ತು ನಿಧಿಯ ಸಂಚಯ ಮತ್ತು ದೀರ್ಘಕಾಲಿಕ ಹೂಡಿಕೆ. ಯಾರು ಇವುಗಳನ್ನು ಶಿಸ್ತಿನಿಂದ ಪಾಲಿಸುತ್ತಾರೋ, ಅವರೇ ನಿಜವಾಗಿ ಧನ ಮತ್ತು ಧರ್ಮಗಳ ಸಮತೋಲನವನ್ನು ಸ್ಥಾಪಿಸಬಲ್ಲರು.',
           bengali:
@@ -1710,6 +1792,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'A student who is aware of financial matters today becomes a responsible citizen in the future. Balance among Dharma, Artha, and Sukha is the very hallmark of a true life. Therefore it is rightly said —',
+          hindi:
+            'जो विद्यार्थी आज अर्थ-विषय में जागरूक है, वह भविष्य में एक उत्तरदायी नागरिक बनता है। धर्म, अर्थ और सुख का सन्तुलन ही यथार्थ जीवन का लक्षण है। इसीलिए कहा गया है —',
+          telugu:
+            'నేడు ఆర్థిక విషయాలలో అవగాహనతో ఉన్న విద్యార్థి భవిష్యత్తులో బాధ్యతాయుతమైన పౌరుడవుతాడు. ధర్మం, అర్థం, సుఖం వీటి సమతుల్యతే నిజమైన జీవిత లక్షణం. అందుకే ఇలా చెప్పబడింది —',
           kannada:
             'ಯಾವ ವಿದ್ಯಾರ್ಥಿಯು ಇಂದು ಆರ್ಥಿಕ ವಿಷಯದಲ್ಲಿ ಜಾಗರೂಕನಾಗಿರುತ್ತಾನೋ, ಅವನು ಭವಿಷ್ಯದಲ್ಲಿ ಜವಾಬ್ದಾರಿಯುತ ನಾಗರಿಕನಾಗುತ್ತಾನೆ. ಧರ್ಮ, ಅರ್ಥ ಮತ್ತು ಸುಖ ಇವುಗಳ ಸಮತೋಲನವೇ ಯಥಾರ್ಥ ಜೀವನದ ಲಕ್ಷಣವಾಗಿದೆ. ಆದ್ದರಿಂದಲೇ ಹೇಳಲಾಗಿದೆ —',
           bengali:
@@ -1779,6 +1865,10 @@ export const ch02Sections: ChapterSection[] = [
         translations: {
           english:
             'Moment by moment one should acquire knowledge, and grain by grain (coin by coin) one should accumulate wealth. If a moment is wasted, where can knowledge come from? If every grain is wasted, where can wealth come from?',
+          hindi:
+            'क्षण-क्षण का उपयोग करके विद्या तथा कण-कण जोड़कर धन की साधना करनी चाहिए। क्षण के नष्ट होने पर विद्या कहाँ से आएगी और कण के नष्ट होने पर धन कहाँ से आएगा?',
+          telugu:
+            'క్షణక్షణాన్నీ సద్వినియోగం చేసుకొని విద్యనూ, కణకణాన్నీ కూడబెట్టి ధనాన్నీ సాధించాలి. క్షణం నష్టమైతే విద్య ఎక్కడినుండి వస్తుంది? కణం నష్టమైతే ధనం ఎక్కడినుండి వస్తుంది?',
           kannada:
             'ಕ್ಷಣ ಕ್ಷಣವನ್ನೂ ಉಪಯೋಗಿಸಿ ವಿದ್ಯೆಯನ್ನೂ, ಕಣ ಕಣವನ್ನೂ ಸೇರಿಸಿ ಧನವನ್ನೂ ಸಾಧಿಸಬೇಕು. ಕ್ಷಣವು ನಷ್ಟವಾದರೆ ವಿದ್ಯೆ ಎಲ್ಲಿಂದ? ಕಣವು ನಷ್ಟವಾದರೆ ಧನ ಎಲ್ಲಿಂದ?',
           bengali:

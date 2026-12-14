@@ -44,7 +44,7 @@
         },
         "preferredLanguage": {
           "type": "string",
-          "enum": ["english", "kannada", "bengali"],
+          "enum": ["english", "hindi", "telugu", "kannada", "bengali"],
           "description": "Preferred translation language."
         },
         "role": {

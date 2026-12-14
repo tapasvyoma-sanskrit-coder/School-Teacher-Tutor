@@ -11,7 +11,14 @@ import { AuthModal } from './components/AuthModal';
 import { CHAPTER_CONTENT_REGISTRY } from './data/curriculum';
 import type { TranslationLang } from './types/curriculum';
 
-const STORAGE_LANG_KEY = 'sanskrit_tutor_selected_languages';
+const STORAGE_LANG_KEY = 'sanskrit_tutor_selected_languages_v2';
+const VALID_LANGS: TranslationLang[] = [
+  'english',
+  'hindi',
+  'telugu',
+  'kannada',
+  'bengali',
+];
 
 export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('study');
@@ -24,12 +31,15 @@ export function App() {
       const saved = localStorage.getItem(STORAGE_LANG_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as TranslationLang[];
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed)) {
+          const valid = parsed.filter((l) => VALID_LANGS.includes(l));
+          if (valid.length > 0) return valid;
+        }
       }
     } catch {
       // Ignore storage errors
     }
-    return ['english', 'kannada', 'bengali'];
+    return ['english'];
   });
 
   useEffect(() => {
@@ -48,6 +58,11 @@ export function App() {
       }
       return [...prev, lang];
     });
+  };
+
+  const handleSetLanguages = (langs: TranslationLang[]) => {
+    const valid = langs.filter((l) => VALID_LANGS.includes(l));
+    setSelectedLanguages(valid.length > 0 ? valid : ['english']);
   };
 
   const handleOpenChapter = (chapterId: string) => {
@@ -89,6 +104,7 @@ export function App() {
             chapter={activeChapter}
             selectedLanguages={selectedLanguages}
             onToggleLanguage={handleToggleLanguage}
+            onSetLanguages={handleSetLanguages}
             onSelectChapter={handleSelectChapter}
           />
         )}
