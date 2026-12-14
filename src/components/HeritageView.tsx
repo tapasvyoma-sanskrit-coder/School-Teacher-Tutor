@@ -157,6 +157,465 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
     );
   }
 
+  if (chapter.literaryHeritageAnnex) {
+    const lit = chapter.literaryHeritageAnnex;
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
+        <div className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span>Class 9</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-devanagari">शारदा</span>
+              <span aria-hidden="true">·</span>
+              <span>{lit.pageRange}</span>
+            </div>
+            {onSelectChapter && (
+              <ChapterDropdown
+                activeChapterId={chapter.id}
+                onSelectChapter={onSelectChapter}
+              />
+            )}
+          </div>
+          <div className="space-y-2 max-w-3xl">
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 font-devanagari">
+              {lit.title}
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {lit.subtitle}
+            </p>
+          </div>
+        </div>
+
+        {/* Poet & Literary Introduction */}
+        <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
+          <div className="border-b border-slate-100 pb-3 space-y-1">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 font-devanagari">
+              {lit.poetIntro.sectionTitle}
+            </h2>
+            <p className="text-sm font-semibold text-indigo-900 font-devanagari">
+              {lit.poetIntro.poetName}
+            </p>
+          </div>
+          <p className="text-sm sm:text-base text-slate-900 font-devanagari leading-relaxed">
+            {lit.poetIntro.bio}
+          </p>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {lit.poetIntro.bioEnglish}
+          </p>
+          <div className="pt-2">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+              सुप्रसिद्धाः कृतयः (Notable Works & Journal)
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {lit.poetIntro.notableWorks.map((work) => (
+                <div
+                  key={work.title}
+                  className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-0.5"
+                >
+                  <div className="text-sm font-bold text-slate-900 font-devanagari">
+                    {work.title}
+                  </div>
+                  <div className="text-xs text-slate-600">{work.note}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Swadhyaya: Panchasheela & Closing Shlokas */}
+        <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-6">
+          <div className="border-b border-slate-100 pb-3">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 font-devanagari">
+              {lit.swadhyayaSection.sectionTitle}
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-sm sm:text-base font-bold text-indigo-950 font-devanagari">
+              {lit.swadhyayaSection.panchasheelaTitle}
+            </h3>
+            <p className="text-sm text-slate-800 font-devanagari leading-relaxed">
+              {lit.swadhyayaSection.panchasheelaIntro}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {lit.swadhyayaSection.panchasheelaItems.map((item, idx) => (
+                <div
+                  key={item.term}
+                  className="p-3.5 rounded-lg bg-indigo-50/70 border border-indigo-200 space-y-1"
+                >
+                  <div className="text-xs font-mono-tabular font-semibold text-indigo-800">
+                    {idx + 1}.
+                  </div>
+                  <div className="text-sm font-bold text-slate-900 font-devanagari">
+                    {item.term}
+                  </div>
+                  <div className="text-xs text-slate-600">{item.meaning}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-2 space-y-3">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
+              {lit.swadhyayaSection.closingShlokasTitle}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {lit.swadhyayaSection.closingShlokas.map((shloka, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-1 font-devanagari text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+                    {shloka.lines.map((line, lIdx) => (
+                      <div key={lIdx}>{line}</div>
+                    ))}
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed border-t border-slate-200 pt-2.5">
+                    {shloka.translation}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Speech Competition Rubric & Group Discussion */}
+        <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="p-5 sm:p-6 border-b border-slate-200 space-y-2">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 font-devanagari">
+              {lit.activitySection.sectionTitle}
+            </h2>
+            <h3 className="text-sm sm:text-base font-bold text-indigo-950 font-devanagari">
+              {lit.activitySection.speechCompetitionTitle}
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-700 font-devanagari leading-relaxed">
+              {lit.activitySection.speechInstruction}
+            </p>
+          </div>
+
+          {/* Mobile Stacked Rubric Cards */}
+          <div className="lg:hidden divide-y divide-slate-100">
+            {lit.activitySection.rubricRows.map((row) => (
+              <div key={row.criterion} className="p-4 space-y-2.5">
+                <div>
+                  <span className="text-base font-bold text-indigo-950 font-devanagari">
+                    {row.criterion}
+                  </span>
+                  <span className="text-xs text-slate-500 ml-2">
+                    ({row.criterionEnglish})
+                  </span>
+                </div>
+                <div className="space-y-1.5">
+                  {row.descriptors.map((desc, idx) => (
+                    <div
+                      key={idx}
+                      className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5 text-xs font-devanagari"
+                    >
+                      <span className="font-bold text-indigo-900 shrink-0 min-w-[20px]">
+                        अङ्कः {lit.activitySection.rubricScores[idx]}
+                      </span>
+                      <span className="text-slate-800 leading-relaxed">{desc}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop 6-Column Rubric Table */}
+          <div className="hidden lg:block overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200 font-semibold text-slate-700 font-devanagari">
+                  <th className="py-3 px-4 w-40">मानदण्डः / अङ्कयोजना</th>
+                  {lit.activitySection.rubricScores.map((score) => (
+                    <th key={score} className="py-3 px-3 text-center">
+                      अङ्कः {score}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm font-devanagari">
+                {lit.activitySection.rubricRows.map((row) => (
+                  <tr key={row.criterion} className="align-top hover:bg-slate-50/60">
+                    <td className="py-3.5 px-4">
+                      <div className="font-bold text-indigo-950">{row.criterion}</div>
+                      <div className="text-xs text-slate-500 font-sans">
+                        {row.criterionEnglish}
+                      </div>
+                    </td>
+                    {row.descriptors.map((desc, idx) => (
+                      <td key={idx} className="py-3.5 px-3 text-slate-800 leading-relaxed">
+                        {desc}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="p-5 sm:p-6 border-t border-slate-200 bg-slate-50/70 space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
+              {lit.activitySection.groupDiscussionTitle}
+            </h3>
+            <p className="text-sm text-slate-900 font-devanagari leading-relaxed">
+              {lit.activitySection.groupDiscussionPrompt}
+            </p>
+            <p className="text-xs text-slate-600">
+              {lit.activitySection.groupDiscussionEnglish}
+            </p>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  if (chapter.practicalAnnex) {
+    const p = chapter.practicalAnnex;
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
+        <div className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span>Class 9</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-devanagari">शारदा</span>
+              <span aria-hidden="true">·</span>
+              <span>{p.pageRange}</span>
+            </div>
+            {onSelectChapter && (
+              <ChapterDropdown
+                activeChapterId={chapter.id}
+                onSelectChapter={onSelectChapter}
+              />
+            )}
+          </div>
+          <div className="space-y-2 max-w-3xl">
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 font-devanagari">
+              {p.title}
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {p.subtitle}
+            </p>
+          </div>
+        </div>
+
+        {/* Compound Interest (अत्र इदम् अवधेयम् — चक्रवृद्ध्यंशः) */}
+        <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="p-5 sm:p-6 border-b border-slate-200 space-y-3">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 font-devanagari">
+              {p.conceptSection.sectionTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-900 font-devanagari leading-relaxed">
+              {p.conceptSection.introSanskrit}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {p.conceptSection.introEnglish}
+            </p>
+            <div className="p-4 rounded-lg bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+              <div className="text-xs font-semibold text-indigo-950 font-devanagari">
+                {p.conceptSection.workedExampleTitle}
+              </div>
+              <ul className="space-y-1 text-xs sm:text-sm text-slate-800 font-devanagari">
+                {p.conceptSection.workedExampleSteps.map((step, i) => (
+                  <li key={i}>• {step}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/70">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
+              {p.conceptSection.tableTitle}
+            </h3>
+          </div>
+
+          {/* Mobile Cards */}
+          <div className="md:hidden divide-y divide-slate-100">
+            {p.conceptSection.tableRows.map((row) => (
+              <div key={row[0]} className="p-4 space-y-2 text-xs">
+                <div className="font-bold text-indigo-950 font-devanagari">
+                  वर्षम् {row[0]}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {row.slice(1).map((cell, cIdx) => (
+                    <div key={cIdx} className="bg-slate-50 rounded-lg p-2">
+                      <div className="text-slate-500 font-devanagari">
+                        {p.conceptSection.tableColumns[cIdx + 1]}
+                      </div>
+                      <div className="font-semibold text-slate-900 font-mono-tabular mt-0.5">
+                        ₹ {cell}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200 font-semibold text-slate-700 font-devanagari">
+                  {p.conceptSection.tableColumns.map((col) => (
+                    <th key={col} className="py-3 px-4">
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {p.conceptSection.tableRows.map((row) => (
+                  <tr key={row[0]} className="hover:bg-slate-50/60">
+                    {row.map((cell, cIdx) => (
+                      <td
+                        key={cIdx}
+                        className={`py-2.5 px-4 font-mono-tabular ${
+                          cIdx === 0
+                            ? 'font-bold text-indigo-950 font-devanagari'
+                            : cIdx === 3
+                              ? 'font-semibold text-emerald-800'
+                              : 'text-slate-700'
+                        }`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="p-5 sm:p-6 border-t border-slate-200 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {p.conceptSection.summaryPoints.map((pt, idx) => (
+                <div
+                  key={idx}
+                  className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-800 font-devanagari"
+                >
+                  {pt}
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-1.5">
+              <p className="text-sm sm:text-base text-slate-900 font-devanagari leading-relaxed">
+                {p.conceptSection.inferenceSanskrit}
+              </p>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                {p.conceptSection.inferenceEnglish}
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div>
+                <h3 className="text-sm font-bold text-indigo-950 font-devanagari">
+                  {p.conceptSection.calculationTaskTitle}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-800 font-devanagari mt-1">
+                  {p.conceptSection.calculationPrompt}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {p.conceptSection.calculationAnswer.map((calc) => (
+                  <div
+                    key={calc.label}
+                    className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-1 text-xs sm:text-sm"
+                  >
+                    <div className="font-bold text-slate-900 font-devanagari">
+                      {calc.label}
+                    </div>
+                    <div className="text-emerald-800 font-semibold font-devanagari">
+                      चक्रवृद्ध्यंश-सहितं धनम्: {calc.compoundAmount}
+                    </div>
+                    <div className="text-slate-600 font-devanagari">
+                      साधारणवृद्ध्यंशेन सह धनम्: {calc.simpleAmount}
+                    </div>
+                    <div className="text-indigo-900 font-medium font-devanagari">
+                      अतिरिक्तः लाभः (Difference): {calc.difference}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Swadhyaya: Bank / Post Office Field Visit & 9 Schemes */}
+        <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
+          <div className="border-b border-slate-100 pb-3 space-y-2">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 font-devanagari">
+              {p.swadhyayaSection.sectionTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-900 font-devanagari leading-relaxed">
+              {p.swadhyayaSection.promptSanskrit}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {p.swadhyayaSection.promptEnglish}
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-sm font-bold text-indigo-950 font-devanagari">
+              {p.swadhyayaSection.schemesTitle}
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              {p.swadhyayaSection.schemes.map((scheme, idx) => (
+                <div
+                  key={scheme.sanskritName}
+                  className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5"
+                >
+                  <div className="text-xs font-mono-tabular font-semibold text-indigo-800">
+                    {String(idx + 1).padStart(2, '0')}.
+                  </div>
+                  <div className="text-sm font-bold text-slate-900 font-devanagari">
+                    {scheme.sanskritName}
+                  </div>
+                  <div className="text-xs font-semibold text-indigo-900">
+                    {scheme.englishName}
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {scheme.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Practical Activities (यस्तु क्रियावान् मनुजः स विद्वान्) */}
+        <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
+          <div className="border-b border-slate-100 pb-3">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 font-devanagari">
+              {p.activitiesSection.sectionTitle}
+            </h2>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {p.activitiesSection.activities.map((act) => (
+              <div key={act.number} className="py-4 first:pt-1 last:pb-1 space-y-1.5">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="text-xs font-mono-tabular font-bold text-indigo-800 shrink-0">
+                    ({act.number})
+                  </span>
+                  <p className="text-sm sm:text-base font-medium text-slate-900 font-devanagari leading-relaxed">
+                    {act.promptSanskrit}
+                  </p>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 pl-6 leading-relaxed">
+                  {act.promptEnglish}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
       <div className="space-y-3">

@@ -17,6 +17,11 @@ export const ch11Varnochcharana2: ChapterContent = {
   subtitle:
     'Five Internal Articulatory Efforts (Abhyantara Prayatna), Short Vowel "a" (Samvrta), Flute Analogy, Alphabet Classification & Paniniya-Shiksha Sutras',
   pageRange: 'Pages 145–160',
+  textbookPdf: {
+    url: '/assets/aistudio/ihsh111_16688701.pdf',
+    fileName: 'ihsh111.pdf',
+    label: 'Sharada Ch. 11 Textbook PDF (ihsh111.pdf)',
+  },
   glossaryTabLabel: 'Glossary & Varna Tables',
   glossarySubtitle:
     'Complete 13-word vocabulary list (p. 153) with grammatical identification, Sanskrit synonyms, Hindi glosses, and English meanings, followed by the Varna classification & comparison tables (pp. 150–152).',

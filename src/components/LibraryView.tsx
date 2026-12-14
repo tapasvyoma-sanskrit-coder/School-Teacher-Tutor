@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, ArrowRight, Layers, CheckCircle2, Clock } from 'lucide-react';
+import { BookOpen, ArrowRight, Layers, CheckCircle2, Clock, Download } from 'lucide-react';
 import { CURRICULUM_CLASSES } from '../data/curriculum';
 
 interface LibraryViewProps {
@@ -183,19 +183,31 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                           </div>
                         </div>
 
-                        <div className="shrink-0 flex items-center">
+                        <div className="shrink-0 flex flex-wrap items-center gap-2">
                           {isReady ? (
-                            <button
-                              type="button"
-                              onClick={() => onOpenChapter(ch.id)}
-                              className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-900 text-white hover:bg-indigo-800 transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
-                            >
-                              <CheckCircle2 className="w-4 h-4" />
-                              <span>
-                                {isCurrent ? 'Continue Lesson' : 'Open Chapter Study'}
-                              </span>
-                              <ArrowRight className="w-3.5 h-3.5" />
-                            </button>
+                            <>
+                              {ch.textbookPdf && (
+                                <a
+                                  href={ch.textbookPdf.url}
+                                  download={ch.textbookPdf.fileName}
+                                  className="min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+                                >
+                                  <Download className="w-3.5 h-3.5" />
+                                  <span>PDF</span>
+                                </a>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => onOpenChapter(ch.id)}
+                                className="flex-1 sm:flex-initial min-h-[44px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-900 text-white hover:bg-indigo-800 transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                              >
+                                <CheckCircle2 className="w-4 h-4" />
+                                <span>
+                                  {isCurrent ? 'Continue Lesson' : 'Open Chapter Study'}
+                                </span>
+                                <ArrowRight className="w-3.5 h-3.5" />
+                              </button>
+                            </>
                           ) : (
                             <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 whitespace-nowrap">
                               <Clock className="w-3.5 h-3.5" />

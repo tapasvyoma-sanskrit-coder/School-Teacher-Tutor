@@ -141,6 +141,93 @@ export interface TirthaEntry {
   location: string;
 }
 
+export interface TextbookPdfAsset {
+  url: string;
+  fileName: string;
+  label: string;
+}
+
+export interface LiteraryHeritageAnnex {
+  title: string;
+  subtitle: string;
+  pageRange: string;
+  poetIntro: {
+    sectionTitle: string;
+    poetName: string;
+    bio: string;
+    bioEnglish: string;
+    notableWorks: { title: string; note: string }[];
+  };
+  swadhyayaSection: {
+    sectionTitle: string;
+    panchasheelaTitle: string;
+    panchasheelaIntro: string;
+    panchasheelaItems: { term: string; meaning: string }[];
+    closingShlokasTitle: string;
+    closingShlokas: { lines: string[]; translation: string }[];
+  };
+  activitySection: {
+    sectionTitle: string;
+    speechCompetitionTitle: string;
+    speechInstruction: string;
+    rubricScores: string[];
+    rubricRows: {
+      criterion: string;
+      criterionEnglish: string;
+      descriptors: string[];
+    }[];
+    groupDiscussionTitle: string;
+    groupDiscussionPrompt: string;
+    groupDiscussionEnglish: string;
+  };
+}
+
+export interface PracticalStudyAnnex {
+  title: string;
+  subtitle: string;
+  pageRange: string;
+  conceptSection: {
+    sectionTitle: string;
+    introSanskrit: string;
+    introEnglish: string;
+    workedExampleTitle: string;
+    workedExampleSteps: string[];
+    tableTitle: string;
+    tableColumns: string[];
+    tableRows: string[][];
+    summaryPoints: string[];
+    inferenceSanskrit: string;
+    inferenceEnglish: string;
+    calculationTaskTitle: string;
+    calculationPrompt: string;
+    calculationAnswer: {
+      label: string;
+      compoundAmount: string;
+      simpleAmount: string;
+      difference: string;
+    }[];
+  };
+  swadhyayaSection: {
+    sectionTitle: string;
+    promptSanskrit: string;
+    promptEnglish: string;
+    schemesTitle: string;
+    schemes: {
+      sanskritName: string;
+      englishName: string;
+      summary: string;
+    }[];
+  };
+  activitiesSection: {
+    sectionTitle: string;
+    activities: {
+      number: string;
+      promptSanskrit: string;
+      promptEnglish: string;
+    }[];
+  };
+}
+
 export interface ChapterContent {
   id: string;
   chapterNumber: number;
@@ -149,6 +236,7 @@ export interface ChapterContent {
   titleTranslit: string;
   subtitle: string;
   pageRange?: string;
+  textbookPdf?: TextbookPdfAsset;
   glossaryTabLabel?: string;
   glossarySubtitle?: string;
   swadhyayaTabLabel?: string;
@@ -162,6 +250,8 @@ export interface ChapterContent {
   tirthas?: TirthaEntry[];
   culturalHighlights?: { title: string; body: string }[];
   swadhyayaAnnex?: SwadhyayaAnnex;
+  literaryHeritageAnnex?: LiteraryHeritageAnnex;
+  practicalAnnex?: PracticalStudyAnnex;
 }
 
 export interface ChapterSummary {
@@ -172,6 +262,7 @@ export interface ChapterSummary {
   titleEnglish: string;
   status: 'ready' | 'planned';
   pageRange?: string;
+  textbookPdf?: TextbookPdfAsset;
 }
 
 export interface BookSummary {

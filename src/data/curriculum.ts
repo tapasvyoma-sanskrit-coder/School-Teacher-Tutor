@@ -1,4 +1,6 @@
 import type { ClassLevel, ChapterContent } from '../types/curriculum';
+import { ch01SatyamShivamSundaram } from './classes/class9/sharada/ch01_satyam_shivam_sundaram';
+import { ch02SukhasyaMulam } from './classes/class9/sharada/ch02_sukhasya_mulam';
 import { ch10NamoArihantanam } from './classes/class9/sharada/ch10_namo_arihantanam';
 import { ch11Varnochcharana2 } from './classes/class9/sharada/ch11_varnochcharana_2';
 
@@ -69,20 +71,33 @@ export const CURRICULUM_CLASSES: ClassLevel[] = [
         status: 'ready',
         chapters: [
           {
-            id: 'ch-1',
+            id: 'class-9-sharada-ch1',
             chapterNumber: 1,
             sanskritNumber: 'प्रथमः पाठः',
-            titleSanskrit: 'प्रथमः पाठः',
-            titleEnglish: 'Chapter 1 (Ready for upload)',
-            status: 'planned',
+            titleSanskrit: 'सत्यं शिवं सुन्दरं संस्कृतम्',
+            titleEnglish: 'Satyam Shivam Sundaram Sanskritam — The Glory of Sanskrit',
+            status: 'ready',
+            pageRange: 'Pages 1–8',
+            textbookPdf: {
+              url: '/assets/aistudio/ihsh101_5690481b.pdf',
+              fileName: 'ihsh101.pdf',
+              label: 'Sharada Ch. 1 Textbook PDF (ihsh101.pdf)',
+            },
           },
           {
-            id: 'ch-2',
+            id: 'class-9-sharada-ch2',
             chapterNumber: 2,
             sanskritNumber: 'द्वितीयः पाठः',
-            titleSanskrit: 'द्वितीयः पाठः',
-            titleEnglish: 'Chapter 2 (Ready for upload)',
-            status: 'planned',
+            titleSanskrit: 'सुखस्य मूलं धर्मः धर्मस्य मूलम् अर्थः',
+            titleEnglish:
+              'Sukhasya Mulam Dharmah — Financial Literacy, Ethical Earning & Savings',
+            status: 'ready',
+            pageRange: 'Pages 9–21',
+            textbookPdf: {
+              url: '/assets/aistudio/ihsh102_532705dc.pdf',
+              fileName: 'ihsh102.pdf',
+              label: 'Sharada Ch. 2 Textbook PDF (ihsh102.pdf)',
+            },
           },
           {
             id: 'ch-3',
@@ -148,6 +163,11 @@ export const CURRICULUM_CLASSES: ClassLevel[] = [
             titleEnglish: 'Namo Arihantanam — Life of Rishabhadeva & Jain Heritage',
             status: 'ready',
             pageRange: 'Pages 127–144',
+            textbookPdf: {
+              url: '/assets/aistudio/ihsh110.pdf',
+              fileName: 'ihsh110.pdf',
+              label: 'Sharada Ch. 10 Textbook PDF (ihsh110.pdf)',
+            },
           },
           {
             id: 'class-9-sharada-ch11',
@@ -157,6 +177,11 @@ export const CURRICULUM_CLASSES: ClassLevel[] = [
             titleEnglish: 'Varnochcharana-Shiksha II — Five Internal Efforts (Abhyantara Prayatna)',
             status: 'ready',
             pageRange: 'Pages 145–160',
+            textbookPdf: {
+              url: '/assets/aistudio/ihsh111_16688701.pdf',
+              fileName: 'ihsh111.pdf',
+              label: 'Sharada Ch. 11 Textbook PDF (ihsh111.pdf)',
+            },
           },
         ],
       },
@@ -225,6 +250,8 @@ export const CURRICULUM_CLASSES: ClassLevel[] = [
 ];
 
 export const CHAPTER_CONTENT_REGISTRY: Record<string, ChapterContent> = {
+  'class-9-sharada-ch1': ch01SatyamShivamSundaram,
+  'class-9-sharada-ch2': ch02SukhasyaMulam,
   'class-9-sharada-ch10': ch10NamoArihantanam,
   'class-9-sharada-ch11': ch11Varnochcharana2,
 };

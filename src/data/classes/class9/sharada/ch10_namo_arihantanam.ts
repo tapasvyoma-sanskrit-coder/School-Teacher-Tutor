@@ -16,6 +16,12 @@ export const ch10NamoArihantanam: ChapterContent = {
   titleSanskrit: 'णमो अरिहन्ताणम्',
   titleTranslit: 'Namo Arihantanam',
   subtitle: 'Life of Emperor Rishabhadeva (Adinatha), Origin of Brahmi Script, Prakrit Navakara Mantra & Jain Heritage',
+  pageRange: 'Pages 127–144',
+  textbookPdf: {
+    url: '/assets/aistudio/ihsh110.pdf',
+    fileName: 'ihsh110.pdf',
+    label: 'Sharada Ch. 10 Textbook PDF (ihsh110.pdf)',
+  },
   sections: [...ch10Sections1To4, ...ch10Sections5To8],
   glossary: ch10Glossary,
   prakritNote: ch10PrakritNote,

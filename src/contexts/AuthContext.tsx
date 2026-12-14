@@ -69,6 +69,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const recordedLoginUidRef = useRef<string | null>(null);
   const pendingRegRef = useRef<UserRegistrationInput | null>(null);
+  const signInInitiatedRef = useRef<boolean>(false);
 
   const createProfileDoc = useCallback(
     async (fbUser: User, rawInput: UserRegistrationInput): Promise<UserProfile | null> => {
@@ -145,17 +146,27 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
               }
             }
           }
+          if (signInInitiatedRef.current) {
+            signInInitiatedRef.current = false;
+            setAuthModalOpen(false);
+          }
         } else if (pendingRegRef.current) {
           const regData = pendingRegRef.current;
           pendingRegRef.current = null;
-          await createProfileDoc(fbUser, regData);
+          const created = await createProfileDoc(fbUser, regData);
+          if (created && signInInitiatedRef.current) {
+            signInInitiatedRef.current = false;
+            setAuthModalOpen(false);
+          }
         } else {
+          signInInitiatedRef.current = false;
           setProfile(null);
           setNeedsRegistration(true);
           setAuthModalMode('register');
           setAuthModalOpen(true);
         }
       } catch (err) {
+        signInInitiatedRef.current = false;
         try {
           handleFirestoreError(err, OperationType.GET, path);
         } catch (wrapped) {
@@ -217,26 +228,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         pendingRegRef.current = null;
       }
 
+      signInInitiatedRef.current = true;
       try {
         const result = await signInWithPopup(auth, googleProvider);
-        if (result.user) {
-          const snap = await getDoc(doc(db, 'users', result.user.uid));
-          if (snap.exists()) {
-            setAuthModalOpen(false);
-          } else if (pendingRegRef.current) {
-            const created = await createProfileDoc(
-              result.user,
-              pendingRegRef.current
-            );
-            pendingRegRef.current = null;
-            if (created) {
-              setAuthModalOpen(false);
-            }
-          }
-          return true;
-        }
-        return false;
+        return Boolean(result.user);
       } catch (err) {
+        signInInitiatedRef.current = false;
         pendingRegRef.current = null;
         const message =
           err instanceof Error ? err.message : 'Unable to sign in with Google.';
@@ -252,7 +249,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         return false;
       }
     },
-    [createProfileDoc]
+    []
   );
 
   const saveProfile = useCallback(
