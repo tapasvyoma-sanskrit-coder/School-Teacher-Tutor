@@ -18,9 +18,9 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
         <div className="space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span>Class 9</span>
+              <span>{chapter.classLabel ?? 'Class 9'}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-devanagari">शारदा</span>
+              <span className="font-devanagari">{chapter.bookTitleSanskrit ?? 'शारदा'}</span>
               <span aria-hidden="true">·</span>
               <span>{annex.pageRange}</span>
             </div>
@@ -167,9 +167,9 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
         <div className="space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span>Class 9</span>
+              <span>{chapter.classLabel ?? 'Class 9'}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-devanagari">शारदा</span>
+              <span className="font-devanagari">{chapter.bookTitleSanskrit ?? 'शारदा'}</span>
               <span aria-hidden="true">·</span>
               <span>{lit.pageRange}</span>
             </div>
@@ -385,9 +385,9 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
         <div className="space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span>Class 9</span>
+              <span>{chapter.classLabel ?? 'Class 9'}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-devanagari">शारदा</span>
+              <span className="font-devanagari">{chapter.bookTitleSanskrit ?? 'शारदा'}</span>
               <span aria-hidden="true">·</span>
               <span>{p.pageRange}</span>
             </div>
@@ -625,14 +625,261 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
     );
   }
 
+  if (chapter.samasaHeritageAnnex) {
+    const s = chapter.samasaHeritageAnnex;
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
+        <div className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span>{chapter.classLabel ?? 'Class 10'}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-devanagari">
+                {chapter.bookTitleSanskrit ?? 'शेमुषी (द्वितीयो भागः)'}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{s.pageRange}</span>
+            </div>
+            {onSelectChapter && (
+              <ChapterDropdown
+                activeChapterId={chapter.id}
+                onSelectChapter={onSelectChapter}
+              />
+            )}
+          </div>
+          <div className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-2xl p-5 sm:p-7 shadow-xs space-y-2">
+            <div className="text-xs font-medium text-amber-300 font-devanagari">
+              योग्यताविस्तारः · {s.pageRange}
+            </div>
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-white font-devanagari">
+              {s.title}
+            </h1>
+            <p className="text-xs sm:text-sm text-indigo-100/90 max-w-3xl leading-relaxed">
+              {s.subtitle}
+            </p>
+          </div>
+        </div>
+
+        {/* Samasa Complete Grammar Guide */}
+        <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-6">
+          <div className="border-b border-slate-100 pb-4 space-y-2">
+            <h2 className="text-base sm:text-xl font-bold text-slate-900 font-devanagari">
+              {s.samasaIntro.sectionTitle}
+            </h2>
+            <p className="text-sm text-slate-800 font-devanagari leading-relaxed">
+              {s.samasaIntro.definition}
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {s.samasaIntro.typesSummary.map((label) => (
+                <span
+                  key={label}
+                  className="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs font-semibold text-indigo-950 font-devanagari"
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            {s.samasaIntro.types.map((stype) => (
+              <div
+                key={stype.number}
+                className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5 space-y-4"
+              >
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-base sm:text-lg font-bold text-indigo-950 font-devanagari">
+                      {stype.number}. {stype.name}
+                    </h3>
+                    <span className="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-md font-devanagari">
+                      {stype.formula}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 font-devanagari leading-relaxed">
+                    {stype.explanation}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {stype.examples.map((ex) => (
+                    <div
+                      key={ex.compound}
+                      className="bg-white border border-slate-200 rounded-lg p-3 space-y-0.5"
+                    >
+                      <div className="text-sm font-bold text-slate-900 font-devanagari">
+                        {ex.compound}
+                      </div>
+                      <div className="text-xs text-indigo-900 font-devanagari">
+                        {ex.vigraha}
+                      </div>
+                      {ex.note && (
+                        <div className="text-[11px] text-slate-500 font-devanagari">
+                          {ex.note}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {stype.subtypes && stype.subtypes.length > 0 && (
+                  <div className="pt-2 space-y-4 border-t border-slate-200">
+                    {stype.subtypes.map((sub) => (
+                      <div key={sub.name} className="space-y-2.5">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h4 className="text-sm sm:text-base font-bold text-slate-900 font-devanagari">
+                            {sub.name}
+                          </h4>
+                          <span className="text-xs font-medium text-indigo-800 font-devanagari">
+                            {sub.formula}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-700 font-devanagari leading-relaxed">
+                          {sub.explanation}
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                          {sub.examples.map((ex) => (
+                            <div
+                              key={ex.compound}
+                              className="bg-white border border-slate-200 rounded-lg p-3 space-y-0.5"
+                            >
+                              <div className="text-sm font-bold text-slate-900 font-devanagari">
+                                {ex.compound}
+                              </div>
+                              <div className="text-xs text-indigo-900 font-devanagari">
+                                {ex.vigraha}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Poet Introduction */}
+        <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-3">
+          <div className="border-b border-slate-100 pb-3 space-y-1">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 font-devanagari">
+              {s.poetIntro.sectionTitle}
+            </h2>
+            <p className="text-sm font-semibold text-indigo-900 font-devanagari">
+              {s.poetIntro.poetName}
+            </p>
+          </div>
+          <p className="text-sm sm:text-base text-slate-900 font-devanagari leading-relaxed">
+            {s.poetIntro.bio}
+          </p>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {s.poetIntro.bioEnglish}
+          </p>
+        </section>
+
+        {/* Bhava Vistara: Panchamahabhuta & Environmental Verses */}
+        <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
+          <div className="border-b border-slate-100 pb-3 space-y-2">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 font-devanagari">
+              {s.bhavaVistara.sectionTitle}
+            </h2>
+            <p className="text-sm text-slate-800 font-devanagari leading-relaxed">
+              {s.bhavaVistara.introSanskrit}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {s.bhavaVistara.introEnglish}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {s.bhavaVistara.verses.map((v) => (
+              <div
+                key={v.topic}
+                className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2.5"
+              >
+                <div className="space-y-1.5">
+                  <div className="text-xs font-bold text-indigo-900 font-devanagari">
+                    {v.topic}
+                  </div>
+                  <div className="font-devanagari text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+                    {v.lines.map((line, i) => (
+                      <div key={i}>{line}</div>
+                    ))}
+                  </div>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed border-t border-slate-200 pt-2">
+                  {v.meaning}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Tatsama-Tadbhava & Gitika Chhandas */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <section className="lg:col-span-7 bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-slate-200 space-y-1">
+              <h2 className="text-base font-bold text-slate-900 font-devanagari">
+                {s.tatsamaTadbhava.sectionTitle}
+              </h2>
+              <p className="text-xs text-slate-600 font-devanagari">
+                {s.tatsamaTadbhava.intro}
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                    <th className="py-2.5 px-4 font-devanagari">तत्सम (Sanskrit)</th>
+                    <th className="py-2.5 px-4 font-devanagari">तद्भव (Hindi)</th>
+                    <th className="py-2.5 px-4">English</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {s.tatsamaTadbhava.pairs.map((pair) => (
+                    <tr key={pair.tatsama}>
+                      <td className="py-2.5 px-4 font-semibold text-indigo-950 font-devanagari">
+                        {pair.tatsama}
+                      </td>
+                      <td className="py-2.5 px-4 text-slate-800 font-devanagari">
+                        {pair.tadbhava}
+                      </td>
+                      <td className="py-2.5 px-4 text-xs text-slate-600">
+                        {pair.english}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-3 self-start">
+            <h2 className="text-base font-bold text-slate-900 font-devanagari border-b border-slate-100 pb-2.5">
+              {s.chhandasNote.sectionTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-900 font-devanagari leading-relaxed">
+              {s.chhandasNote.bodySanskrit}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {s.chhandasNote.bodyEnglish}
+            </p>
+          </section>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           <div className="flex items-center gap-2 text-xs text-slate-500">
-            <span>Class 9</span>
+            <span>{chapter.classLabel ?? 'Class 9'}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-devanagari">शारदा</span>
+            <span className="font-devanagari">{chapter.bookTitleSanskrit ?? 'शारदा'}</span>
             <span aria-hidden="true">·</span>
             <span>Pages 142–144</span>
           </div>

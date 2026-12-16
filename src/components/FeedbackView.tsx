@@ -96,10 +96,15 @@ export const FeedbackView: React.FC<FeedbackViewProps> = ({
 
   const chapterOptions = useMemo(() => {
     const chapters = Object.values(CHAPTER_CONTENT_REGISTRY)
-      .sort((a, b) => a.chapterNumber - b.chapterNumber)
+      .sort((a, b) => {
+        const classA = a.classLabel ?? 'Class 9';
+        const classB = b.classLabel ?? 'Class 9';
+        if (classA !== classB) return classA.localeCompare(classB, undefined, { numeric: true });
+        return a.chapterNumber - b.chapterNumber;
+      })
       .map((ch) => ({
         id: ch.id,
-        title: `${ch.sanskritNumber} (Ch. ${ch.chapterNumber}) — ${ch.titleSanskrit}`,
+        title: `${ch.classLabel ?? 'Class 9'} (${ch.bookTitleSanskrit ?? 'शारदा'}) · ${ch.sanskritNumber} (Ch. ${ch.chapterNumber}) — ${ch.titleSanskrit}`,
       }));
     return [
       ...chapters,

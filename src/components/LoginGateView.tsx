@@ -206,7 +206,7 @@ export const LoginGateView: React.FC = () => {
               Textbook PDFs &amp; Exercises
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Read original NCERT Sharada chapter PDFs, searchable word glossaries, and interactive answer keys.
+              Read original NCERT Sharada &amp; Shemushi (Part II) chapter PDFs, searchable word glossaries, and interactive answer keys.
             </p>
           </div>
 
@@ -227,7 +227,7 @@ export const LoginGateView: React.FC = () => {
           <div className="flex items-center gap-2">
             <FileText className="w-4 h-4 text-indigo-800 shrink-0" />
             <span>
-              Currently featuring Class 9 Sharada Chapters 1, 2, 10 &amp; 11 with full phonetic diagrams and exercises.
+              Currently featuring Class 9 Sharada (Ch. 1, 2, 10 &amp; 11) and Class 10 Shemushi Part II (Ch. 1: शुचिपर्यावरणम्) with full grammar and exercises.
             </span>
           </div>
           <button

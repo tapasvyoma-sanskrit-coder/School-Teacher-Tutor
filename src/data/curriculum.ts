@@ -3,6 +3,7 @@ import { ch01SatyamShivamSundaram } from './classes/class9/sharada/ch01_satyam_s
 import { ch02SukhasyaMulam } from './classes/class9/sharada/ch02_sukhasya_mulam';
 import { ch10NamoArihantanam } from './classes/class9/sharada/ch10_namo_arihantanam';
 import { ch11Varnochcharana2 } from './classes/class9/sharada/ch11_varnochcharana_2';
+import { ch01Shuchiparyavaranam } from './classes/class10/shemushi/ch01_shuchiparyavaranam';
 
 export const CURRICULUM_CLASSES: ClassLevel[] = [
   {
@@ -203,11 +204,110 @@ export const CURRICULUM_CLASSES: ClassLevel[] = [
     labelEnglish: 'Class 10',
     books: [
       {
+        id: 'shemushi-10',
+        titleSanskrit: 'शेमुषी (द्वितीयो भागः)',
+        titleEnglish: 'Shemushi (Part II)',
+        board: 'NCERT Sanskrit',
+        description:
+          'NCERT Class 10 Sanskrit textbook featuring environmental poetry, prose dialogues, ethical subhashitas, Samasa grammar, and board-level exercises.',
+        status: 'ready',
+        chapters: [
+          {
+            id: 'class-10-shemushi-ch1',
+            chapterNumber: 1,
+            sanskritNumber: 'प्रथमः पाठः',
+            titleSanskrit: 'शुचिपर्यावरणम्',
+            titleEnglish:
+              'Shuchiparyavaranam — Pure Environment, Mangalam & Samasa Grammar',
+            status: 'ready',
+            pageRange: 'Pages 1–12',
+            textbookPdf: {
+              url: '/assets/aistudio/jhsk101_0f4b6250.pdf',
+              fileName: 'jhsk101.pdf',
+              label: 'Shemushi Part II Ch. 1 Textbook PDF (jhsk101.pdf)',
+            },
+          },
+          {
+            id: 'shemushi-ch-2',
+            chapterNumber: 2,
+            sanskritNumber: 'द्वितीयः पाठः',
+            titleSanskrit: 'बुद्धिर्बलवती सदा',
+            titleEnglish: 'Chapter 2 (Ready for upload)',
+            status: 'planned',
+          },
+          {
+            id: 'shemushi-ch-3',
+            chapterNumber: 3,
+            sanskritNumber: 'तृतीयः पाठः',
+            titleSanskrit: 'शिशुलालनम्',
+            titleEnglish: 'Chapter 3 (Ready for upload)',
+            status: 'planned',
+          },
+          {
+            id: 'shemushi-ch-4',
+            chapterNumber: 4,
+            sanskritNumber: 'चतुर्थः पाठः',
+            titleSanskrit: 'जननी तुल्यवत्सला',
+            titleEnglish: 'Chapter 4 (Ready for upload)',
+            status: 'planned',
+          },
+          {
+            id: 'shemushi-ch-5',
+            chapterNumber: 5,
+            sanskritNumber: 'पञ्चमः पाठः',
+            titleSanskrit: 'सुभाषितानि',
+            titleEnglish: 'Chapter 5 (Ready for upload)',
+            status: 'planned',
+          },
+          {
+            id: 'shemushi-ch-6',
+            chapterNumber: 6,
+            sanskritNumber: 'षष्ठः पाठः',
+            titleSanskrit: 'सौहार्दं प्रकृतेः शोभा',
+            titleEnglish: 'Chapter 6 (Ready for upload)',
+            status: 'planned',
+          },
+          {
+            id: 'shemushi-ch-7',
+            chapterNumber: 7,
+            sanskritNumber: 'सप्तमः पाठः',
+            titleSanskrit: 'विचित्रः साक्षी',
+            titleEnglish: 'Chapter 7 (Ready for upload)',
+            status: 'planned',
+          },
+          {
+            id: 'shemushi-ch-8',
+            chapterNumber: 8,
+            sanskritNumber: 'अष्टमः पाठः',
+            titleSanskrit: 'सूक्तयः',
+            titleEnglish: 'Chapter 8 (Ready for upload)',
+            status: 'planned',
+          },
+          {
+            id: 'shemushi-ch-9',
+            chapterNumber: 9,
+            sanskritNumber: 'नवमः पाठः',
+            titleSanskrit: 'भूकम्पविभीषिका',
+            titleEnglish: 'Chapter 9 (Ready for upload)',
+            status: 'planned',
+          },
+          {
+            id: 'shemushi-ch-10',
+            chapterNumber: 10,
+            sanskritNumber: 'दशमः पाठः',
+            titleSanskrit: 'अन्योक्तयः',
+            titleEnglish: 'Chapter 10 (Ready for upload)',
+            status: 'planned',
+          },
+        ],
+      },
+      {
         id: 'sharada-10',
         titleSanskrit: 'शारदा (द्वितीयो भागः)',
         titleEnglish: 'Sharada (Part II)',
         board: 'NCERT Sanskrit',
-        description: 'Board-level Sanskrit prose, kavya, drama excerpts, and advanced grammar for Class 10.',
+        description:
+          'Board-level Sanskrit prose, kavya, drama excerpts, and advanced grammar for Class 10.',
         status: 'planned',
         chapters: [],
       },
@@ -254,4 +354,5 @@ export const CHAPTER_CONTENT_REGISTRY: Record<string, ChapterContent> = {
   'class-9-sharada-ch2': ch02SukhasyaMulam,
   'class-9-sharada-ch10': ch10NamoArihantanam,
   'class-9-sharada-ch11': ch11Varnochcharana2,
+  'class-10-shemushi-ch1': ch01Shuchiparyavaranam,
 };

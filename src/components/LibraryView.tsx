@@ -11,7 +11,8 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   activeChapterId,
   onOpenChapter,
 }) => {
-  const [selectedClassId, setSelectedClassId] = useState<string>('class-9');
+  const initialClassId = activeChapterId.startsWith('class-10') ? 'class-10' : 'class-9';
+  const [selectedClassId, setSelectedClassId] = useState<string>(initialClassId);
 
   const selectedClass =
     CURRICULUM_CLASSES.find((c) => c.id === selectedClassId) ?? CURRICULUM_CLASSES[3];
@@ -46,7 +47,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             Class &amp; Textbook Library
           </h1>
           <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-            Organized by class, textbook, and chapter so students and teachers can explore NCERT Sanskrit books from a calm, structured study workspace. Class 9 Sharada Chapters 1, 2, 10, and 11 are ready with full translations and grammar notes.
+            Organized by class, textbook, and chapter so students and teachers can explore NCERT Sanskrit books from a calm, structured study workspace. Class 9 Sharada (Chapters 1, 2, 10, 11) and Class 10 Shemushi Part II (Chapter 1: शुचिपर्यावरणम्) are ready with full translations and grammar notes.
           </p>
         </div>
 
@@ -274,10 +275,10 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         </div>
         <button
           type="button"
-          onClick={() => onOpenChapter('class-9-sharada-ch10')}
+          onClick={() => onOpenChapter('class-10-shemushi-ch1')}
           className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Open Class 9 Demo
+          Open Class 10 Shemushi Ch. 1
         </button>
       </div>
     </div>

@@ -235,8 +235,59 @@ export interface PracticalStudyAnnex {
   };
 }
 
+export interface SamasaTypeDetail {
+  number: string;
+  name: string;
+  formula: string;
+  explanation: string;
+  examples: { compound: string; vigraha: string; note?: string }[];
+  subtypes?: {
+    name: string;
+    formula: string;
+    explanation: string;
+    examples: { compound: string; vigraha: string }[];
+  }[];
+}
+
+export interface SamasaHeritageAnnex {
+  title: string;
+  subtitle: string;
+  pageRange: string;
+  samasaIntro: {
+    sectionTitle: string;
+    definition: string;
+    typesSummary: string[];
+    types: SamasaTypeDetail[];
+  };
+  poetIntro: {
+    sectionTitle: string;
+    poetName: string;
+    bio: string;
+    bioEnglish: string;
+  };
+  bhavaVistara: {
+    sectionTitle: string;
+    introSanskrit: string;
+    introEnglish: string;
+    verses: { topic: string; lines: string[]; meaning: string }[];
+  };
+  tatsamaTadbhava: {
+    sectionTitle: string;
+    intro: string;
+    pairs: { tatsama: string; tadbhava: string; english: string }[];
+  };
+  chhandasNote: {
+    sectionTitle: string;
+    bodySanskrit: string;
+    bodyEnglish: string;
+  };
+}
+
 export interface ChapterContent {
   id: string;
+  classLabel?: string;
+  bookTitleSanskrit?: string;
+  bookTitleEnglish?: string;
   chapterNumber: number;
   sanskritNumber: string;
   titleSanskrit: string;
@@ -259,6 +310,7 @@ export interface ChapterContent {
   swadhyayaAnnex?: SwadhyayaAnnex;
   literaryHeritageAnnex?: LiteraryHeritageAnnex;
   practicalAnnex?: PracticalStudyAnnex;
+  samasaHeritageAnnex?: SamasaHeritageAnnex;
 }
 
 export interface ChapterSummary {

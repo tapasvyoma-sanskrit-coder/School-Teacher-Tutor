@@ -31,9 +31,11 @@ export const GlossaryAndPrakritView: React.FC<GlossaryAndPrakritViewProps> = ({
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span>Class 9</span>
+            <span>{chapter.classLabel ?? 'Class 9'}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-devanagari">शारदा</span>
+            <span className="font-devanagari">
+              {chapter.bookTitleSanskrit ?? 'शारदा'}
+            </span>
             <span aria-hidden="true">·</span>
             <span className="font-devanagari">
               {chapter.sanskritNumber}: {chapter.titleSanskrit}

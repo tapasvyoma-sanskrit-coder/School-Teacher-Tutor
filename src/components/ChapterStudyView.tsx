@@ -360,9 +360,13 @@ export const ChapterStudyView: React.FC<ChapterStudyViewProps> = ({
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-600">
-            <span className="font-semibold text-indigo-950">Class 9</span>
+            <span className="font-semibold text-indigo-950">
+              {chapter.classLabel ?? 'Class 9'}
+            </span>
             <span aria-hidden="true">·</span>
-            <span className="font-devanagari">शारदा (Sharada)</span>
+            <span className="font-devanagari">
+              {chapter.bookTitleSanskrit ?? 'शारदा'} ({chapter.bookTitleEnglish ?? 'Sharada'})
+            </span>
             <span aria-hidden="true">·</span>
             <span className="font-devanagari">{chapter.sanskritNumber}</span>
             <span aria-hidden="true">·</span>
