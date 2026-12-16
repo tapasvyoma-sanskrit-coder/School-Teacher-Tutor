@@ -1,6 +1,13 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
-import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
+import {
+  doc,
+  getDocFromServer,
+  getFirestore,
+  initializeFirestore,
+  type Firestore,
+  type FirestoreSettings,
+} from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 export const ADMIN_EMAILS = [
@@ -9,6 +16,7 @@ export const ADMIN_EMAILS = [
 ] as const;
 
 export const ADMIN_EMAIL = ADMIN_EMAILS[0];
+export const FIREBASE_PROJECT_ID = firebaseConfig.projectId;
 
 export function isAdminEmail(email: string | null | undefined): boolean {
   if (!email) return false;
@@ -17,7 +25,31 @@ export function isAdminEmail(email: string | null | undefined): boolean {
 }
 
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+
+type BrowserFirestoreSettings = FirestoreSettings & {
+  useFetchStreams?: boolean;
+};
+
+function createFirestore(): Firestore {
+  const settings: BrowserFirestoreSettings =
+    typeof window !== 'undefined'
+      ? {
+          experimentalForceLongPolling: true,
+          useFetchStreams: true,
+        }
+      : {};
+  try {
+    return initializeFirestore(
+      app,
+      settings,
+      firebaseConfig.firestoreDatabaseId
+    );
+  } catch {
+    return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  }
+}
+
+export const db = createFirestore();
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -76,6 +108,7 @@ export function handleFirestoreError(
 
 async function testConnection(): Promise<void> {
   try {
+    await auth.authStateReady();
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {

@@ -24,7 +24,7 @@ const VALID_LANGS: TranslationLang[] = [
 ];
 
 export function App() {
-  const { authReady, user, profile, needsRegistration, openAuthModal } = useAuth();
+  const { authReady, user, profile, profileLoading, needsRegistration, openAuthModal } = useAuth();
   const [activeTab, setActiveTab] = useState<ActiveTab>('study');
   const [activeChapterId, setActiveChapterId] = useState<string>(
     'class-9-sharada-ch11'
@@ -116,7 +116,7 @@ export function App() {
       />
 
       <main className="flex-1">
-        {!authReady ? (
+        {!authReady || (user && profileLoading && !profile) ? (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
             <div className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-white border border-stone-200 text-sm font-medium text-slate-600 shadow-xs">
               <span className="w-2.5 h-2.5 rounded-full bg-indigo-700 animate-pulse" />

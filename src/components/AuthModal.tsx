@@ -50,6 +50,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onOpenAdmin }) => {
     profileLoading,
     isAdmin,
     needsRegistration,
+    canUseRedirect,
     authModalOpen,
     authModalMode,
     authError,
@@ -57,6 +58,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onOpenAdmin }) => {
     closeAuthModal,
     clearAuthError,
     signInWithGoogle,
+    signInWithGoogleRedirect,
     saveProfile,
     logout,
   } = useAuth();
@@ -127,11 +129,29 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onOpenAdmin }) => {
     }
   };
 
+  const handleGoogleLoginRedirect = async () => {
+    setSubmitting(true);
+    try {
+      await signInWithGoogleRedirect();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleGoogleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
     try {
       await signInWithGoogle(currentFormValues);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleRegisterRedirect = async () => {
+    setSubmitting(true);
+    try {
+      await signInWithGoogleRedirect(currentFormValues);
     } finally {
       setSubmitting(false);
     }
@@ -285,6 +305,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onOpenAdmin }) => {
                     <LogIn className="w-4 h-4" />
                     {submitting ? 'Opening Google Sign-In...' : 'Continue with Google'}
                   </button>
+                  {canUseRedirect && (
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => void handleGoogleLoginRedirect()}
+                      className="w-full min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-60 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      Popup blocked? Sign in with Redirect instead
+                    </button>
+                  )}
                 </div>
               ) : (
                 <form onSubmit={handleGoogleRegister} className="space-y-4">
@@ -310,6 +340,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onOpenAdmin }) => {
                       ? 'Completing Registration...'
                       : 'Register & Continue with Google'}
                   </button>
+                  {canUseRedirect && (
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => void handleGoogleRegisterRedirect()}
+                      className="w-full min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-60 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      Popup blocked? Register via Redirect instead
+                    </button>
+                  )}
                 </form>
               )}
             </>
